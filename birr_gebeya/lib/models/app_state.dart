@@ -4,7 +4,9 @@ import 'investment_pool.dart';
 class AppState extends ChangeNotifier {
   String userName = "Abebe";
   String? telebirrNumber; // E.g., "+251 912 345 678"
-  
+  String? email;
+  String? tinNumber;
+
   // Available T-Bill pools in the market
   List<TBillPool> pools = [
     TBillPool(
@@ -45,9 +47,11 @@ class AppState extends ChangeNotifier {
       investedAmount: 5000.0,
       expectedReturn: 5312.0,
       yieldRate: 8.5,
-      purchaseDate: DateTime.now().subtract(const Duration(days: 0)), // Purchased today
+      purchaseDate: DateTime.now().subtract(
+        const Duration(days: 0),
+      ), // Purchased today
       termInDays: 28,
-    )
+    ),
   ];
 
   // User's notification feed
@@ -55,13 +59,15 @@ class AppState extends ChangeNotifier {
     AppNotification(
       id: "notif_1",
       title: "Welcome to ብር Gebeya",
-      description: "Start investing in secure, high-yield Ethiopian Treasury Bills backed by the National Bank.",
+      description:
+          "Start investing in secure, high-yield Ethiopian Treasury Bills backed by the National Bank.",
       timestamp: DateTime.now().subtract(const Duration(hours: 1)),
     ),
     AppNotification(
       id: "notif_2",
       title: "Telebirr Account Connected",
-      description: "Your Telebirr wallet has been linked successfully. You can now deposit and withdraw funds.",
+      description:
+          "Your Telebirr wallet has been linked successfully. You can now deposit and withdraw funds.",
       timestamp: DateTime.now().subtract(const Duration(minutes: 45)),
     ),
   ];
@@ -103,7 +109,8 @@ class AppState extends ChangeNotifier {
       AppNotification(
         id: "notif_tb_${DateTime.now().millisecondsSinceEpoch}",
         title: "Telebirr Linked Successfully",
-        description: "Your Telebirr number $telebirrNumber is now connected for fast transactions.",
+        description:
+            "Your Telebirr number $telebirrNumber is now connected for fast transactions.",
         timestamp: DateTime.now(),
       ),
     );
@@ -115,7 +122,8 @@ class AppState extends ChangeNotifier {
 
     // Calculate expected return based on yield rate
     // Expected = Amount * (1 + (YieldRate / 100) * (Term / 365))
-    final expected = amount + (amount * (pool.yieldRate / 100) * (pool.termInDays / 365));
+    final expected =
+        amount + (amount * (pool.yieldRate / 100) * (pool.termInDays / 365));
 
     final newHolding = Holding(
       id: "holding_${DateTime.now().millisecondsSinceEpoch}",
@@ -135,7 +143,8 @@ class AppState extends ChangeNotifier {
       AppNotification(
         id: "notif_inv_${DateTime.now().millisecondsSinceEpoch}",
         title: "Investment Confirmed",
-        description: "Successfully invested ETB ${amount.toStringAsFixed(0)} in ${pool.title}.",
+        description:
+            "Successfully invested ETB ${amount.toStringAsFixed(0)} in ${pool.title}.",
         timestamp: DateTime.now(),
       ),
     );
@@ -147,14 +156,14 @@ class AppState extends ChangeNotifier {
   bool withdraw(double amount) {
     // Basic withdrawal logic from portfolio (for simulation)
     if (amount <= 0 || holdings.isEmpty) return false;
-    
+
     // Simulating withdrawal by reducing from holdings or clearing holdings
     double totalHold = totalInvested;
     if (amount > totalHold) return false;
 
     double remainingToWithdraw = amount;
     List<Holding> toRemove = [];
-    
+
     // Mutate holdings list
     for (int i = 0; i < holdings.length; i++) {
       final h = holdings[i];
@@ -168,7 +177,10 @@ class AppState extends ChangeNotifier {
           poolId: h.poolId,
           title: h.title,
           investedAmount: h.investedAmount - remainingToWithdraw,
-          expectedReturn: h.expectedReturn - (remainingToWithdraw * (1 + (h.yieldRate / 100) * (h.termInDays / 365))),
+          expectedReturn:
+              h.expectedReturn -
+              (remainingToWithdraw *
+                  (1 + (h.yieldRate / 100) * (h.termInDays / 365))),
           yieldRate: h.yieldRate,
           purchaseDate: h.purchaseDate,
           termInDays: h.termInDays,
@@ -188,7 +200,8 @@ class AppState extends ChangeNotifier {
       AppNotification(
         id: "notif_wd_${DateTime.now().millisecondsSinceEpoch}",
         title: "Withdrawal Successful",
-        description: "Withdrew ETB ${amount.toStringAsFixed(0)} to your Telebirr wallet.",
+        description:
+            "Withdrew ETB ${amount.toStringAsFixed(0)} to your Telebirr wallet.",
         timestamp: DateTime.now(),
       ),
     );
