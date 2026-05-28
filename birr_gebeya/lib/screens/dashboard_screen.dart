@@ -6,6 +6,8 @@ import '../models/investment_pool.dart';
 import 'invest_detail_screen.dart';
 import 'portfolio_screen.dart';
 import 'notifications_screen.dart';
+import 'edit_profile_screen.dart';
+import 'admin_dashboard_screen.dart';
 
 class AppNavigationShell extends StatefulWidget {
   const AppNavigationShell({super.key});
@@ -40,10 +42,7 @@ class AppNavigationShellState extends State<AppNavigationShell> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: IndexedStack(
-        index: _selectedIndex,
-        children: _pages,
-      ),
+      body: IndexedStack(index: _selectedIndex, children: _pages),
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
           border: Border(
@@ -55,19 +54,17 @@ class AppNavigationShellState extends State<AppNavigationShell> {
         ),
         child: BottomNavigationBar(
           currentIndex: _selectedIndex,
-          onTap: _onItemTapped,
+          onTap: onItemTapped,
           type: BottomNavigationBarType.fixed,
           backgroundColor: BirrTheme.surface,
           selectedItemColor: BirrTheme.primary,
           unselectedItemColor: BirrTheme.onSurfaceVariant,
-          selectedLabelStyle: BirrTheme.getLabelBold(context).copyWith(
-            color: BirrTheme.primary,
-            fontSize: 11,
-          ),
-          unselectedLabelStyle: BirrTheme.getLabelBold(context).copyWith(
-            color: BirrTheme.onSurfaceVariant,
-            fontSize: 11,
-          ),
+          selectedLabelStyle: BirrTheme.getLabelBold(
+            context,
+          ).copyWith(color: BirrTheme.primary, fontSize: 11),
+          unselectedLabelStyle: BirrTheme.getLabelBold(
+            context,
+          ).copyWith(color: BirrTheme.onSurfaceVariant, fontSize: 11),
           items: const [
             BottomNavigationBarItem(
               icon: Icon(Icons.home_outlined),
@@ -76,7 +73,10 @@ class AppNavigationShellState extends State<AppNavigationShell> {
             ),
             BottomNavigationBarItem(
               icon: Icon(Icons.account_balance_wallet_outlined),
-              activeIcon: Icon(Icons.account_balance_wallet, color: BirrTheme.primary),
+              activeIcon: Icon(
+                Icons.account_balance_wallet,
+                color: BirrTheme.primary,
+              ),
               label: 'Invest',
             ),
             BottomNavigationBarItem(
@@ -121,7 +121,9 @@ class DashboardScreen extends StatelessWidget {
               height: 38,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                border: Border.all(color: BirrTheme.outlineVariant.withOpacity(0.5)),
+                border: Border.all(
+                  color: BirrTheme.outlineVariant.withOpacity(0.5),
+                ),
                 image: const DecorationImage(
                   image: NetworkImage(
                     'https://lh3.googleusercontent.com/aida-public/AB6AXuCrRmXq_qtBefFzGuF1HQ2qejzQTXURcb58rPpoF-a1RK_e79lwyykK7X4LMtCO41V5EOGwB8-QeXj-vI-wihwX6eHrHOlbolNzOLE_Po4EFnAodFahtvelQAtwmSjncFHP6lHOyznz0wqC6xoCUrb7BuO6_PXy4ZTDTTt-cW7QUJaVT5T9ifT1yT7DX-TAHYJvlh9ZqqJFZi6GMTTPVQo8blcqgBQ2pPAE-lItYzJ5wnYgDLQ1ALbn-xYyMExyZuz_RRGaiCNajQ',
@@ -133,10 +135,9 @@ class DashboardScreen extends StatelessWidget {
             const SizedBox(width: 12),
             Text(
               'ብር Gebeya',
-              style: BirrTheme.getHeadlineLgMobile(context).copyWith(
-                color: BirrTheme.primary,
-                fontWeight: FontWeight.w800,
-              ),
+              style: BirrTheme.getHeadlineLgMobile(
+                context,
+              ).copyWith(color: BirrTheme.primary, fontWeight: FontWeight.w800),
             ),
           ],
         ),
@@ -150,13 +151,16 @@ class DashboardScreen extends StatelessWidget {
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(20),
                 ),
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 4,
+                ),
               ),
               child: Text(
                 'አማርኛ',
-                style: BirrTheme.getLabelBold(context).copyWith(
-                  color: BirrTheme.primary,
-                ),
+                style: BirrTheme.getLabelBold(
+                  context,
+                ).copyWith(color: BirrTheme.primary),
               ),
             ),
           ),
@@ -172,15 +176,15 @@ class DashboardScreen extends StatelessWidget {
                 // Greeting Section
                 Text(
                   'Good morning,',
-                  style: BirrTheme.getBodyMd(context).copyWith(
-                    color: BirrTheme.onSurfaceVariant,
-                  ),
+                  style: BirrTheme.getBodyMd(
+                    context,
+                  ).copyWith(color: BirrTheme.onSurfaceVariant),
                 ),
                 Text(
                   '${appState.userName} 👋',
-                  style: BirrTheme.getHeadlineLg(context).copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: BirrTheme.getHeadlineLg(
+                    context,
+                  ).copyWith(fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 20),
 
@@ -196,7 +200,7 @@ class DashboardScreen extends StatelessWidget {
                         color: BirrTheme.primary.withOpacity(0.2),
                         blurRadius: 10,
                         offset: const Offset(0, 4),
-                      )
+                      ),
                     ],
                   ),
                   child: Stack(
@@ -223,9 +227,9 @@ class DashboardScreen extends StatelessWidget {
                           const SizedBox(height: 4),
                           Text(
                             'ETB ${appState.totalInvested.toStringAsFixed(0)}',
-                            style: BirrTheme.getDisplayCurrency(context).copyWith(
-                              color: Colors.white,
-                            ),
+                            style: BirrTheme.getDisplayCurrency(
+                              context,
+                            ).copyWith(color: Colors.white),
                           ),
                           const SizedBox(height: 20),
                           Container(
@@ -241,17 +245,21 @@ class DashboardScreen extends StatelessWidget {
                                   children: [
                                     Text(
                                       'Expected Return',
-                                      style: BirrTheme.getLabelMd(context).copyWith(
-                                        color: Colors.white.withOpacity(0.8),
-                                      ),
+                                      style: BirrTheme.getLabelMd(context)
+                                          .copyWith(
+                                            color: Colors.white.withOpacity(
+                                              0.8,
+                                            ),
+                                          ),
                                     ),
                                     const SizedBox(height: 2),
                                     Text(
                                       'ETB ${appState.expectedReturn.toStringAsFixed(0)}',
-                                      style: BirrTheme.getHeadlineMd(context).copyWith(
-                                        color: const Color(0xFF9AEDCF),
-                                        fontWeight: FontWeight.bold,
-                                      ),
+                                      style: BirrTheme.getHeadlineMd(context)
+                                          .copyWith(
+                                            color: const Color(0xFF9AEDCF),
+                                            fontWeight: FontWeight.bold,
+                                          ),
                                     ),
                                   ],
                                 ),
@@ -262,19 +270,23 @@ class DashboardScreen extends StatelessWidget {
                                   children: [
                                     Text(
                                       'Next Maturity',
-                                      style: BirrTheme.getLabelMd(context).copyWith(
-                                        color: Colors.white.withOpacity(0.8),
-                                      ),
+                                      style: BirrTheme.getLabelMd(context)
+                                          .copyWith(
+                                            color: Colors.white.withOpacity(
+                                              0.8,
+                                            ),
+                                          ),
                                     ),
                                     const SizedBox(height: 2),
                                     Text(
                                       appState.holdings.isEmpty
                                           ? 'None'
                                           : '${appState.nextMaturityDays} days',
-                                      style: BirrTheme.getHeadlineMd(context).copyWith(
-                                        color: Colors.white,
-                                        fontWeight: FontWeight.bold,
-                                      ),
+                                      style: BirrTheme.getHeadlineMd(context)
+                                          .copyWith(
+                                            color: Colors.white,
+                                            fontWeight: FontWeight.bold,
+                                          ),
                                     ),
                                   ],
                                 ),
@@ -295,9 +307,12 @@ class DashboardScreen extends StatelessWidget {
                       child: ElevatedButton.icon(
                         onPressed: () {
                           // Programmatically switch to InvestMarketScreen index (1)
-                          final shellState = context.findAncestorStateOfType<AppNavigationShellState>();
+                          final shellState = context
+                              .findAncestorStateOfType<
+                                AppNavigationShellState
+                              >();
                           if (shellState != null) {
-                            shellState._onItemTapped(1);
+                            shellState.onItemTapped(1);
                           }
                         },
                         icon: const Icon(Icons.add_circle_outline, size: 20),
@@ -318,7 +333,10 @@ class DashboardScreen extends StatelessWidget {
                     Expanded(
                       child: OutlinedButton.icon(
                         onPressed: () => _showWithdrawDialog(context, appState),
-                        icon: const Icon(Icons.account_balance_wallet_outlined, size: 20),
+                        icon: const Icon(
+                          Icons.account_balance_wallet_outlined,
+                          size: 20,
+                        ),
                         label: const Text('Withdraw'),
                         style: OutlinedButton.styleFrom(
                           foregroundColor: BirrTheme.secondary,
@@ -341,22 +359,23 @@ class DashboardScreen extends StatelessWidget {
                   children: [
                     Text(
                       'Active Treasury Bills',
-                      style: BirrTheme.getHeadlineMd(context).copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                      style: BirrTheme.getHeadlineMd(
+                        context,
+                      ).copyWith(fontWeight: FontWeight.bold),
                     ),
                     TextButton(
                       onPressed: () {
-                        final shellState = context.findAncestorStateOfType<AppNavigationShellState>();
+                        final shellState = context
+                            .findAncestorStateOfType<AppNavigationShellState>();
                         if (shellState != null) {
-                          shellState._onItemTapped(1);
+                          shellState.onItemTapped(1);
                         }
                       },
                       child: Text(
                         'View All',
-                        style: BirrTheme.getLabelBold(context).copyWith(
-                          color: BirrTheme.primary,
-                        ),
+                        style: BirrTheme.getLabelBold(
+                          context,
+                        ).copyWith(color: BirrTheme.primary),
                       ),
                     ),
                   ],
@@ -400,26 +419,29 @@ class DashboardScreen extends StatelessWidget {
                                       ),
                                       decoration: BoxDecoration(
                                         color: pool.type == 'Fixed Term'
-                                            ? const Color(0xFFFDD8B1).withOpacity(0.4)
+                                            ? const Color(
+                                                0xFFFDD8B1,
+                                              ).withOpacity(0.4)
                                             : BirrTheme.surfaceContainerLow,
                                         borderRadius: BorderRadius.circular(4),
                                       ),
                                       child: Text(
                                         pool.type.toUpperCase(),
-                                        style: BirrTheme.getLabelBold(context).copyWith(
-                                          fontSize: 9,
-                                          color: pool.type == 'Fixed Term'
-                                              ? BirrTheme.secondary
-                                              : BirrTheme.onSurfaceVariant,
-                                        ),
+                                        style: BirrTheme.getLabelBold(context)
+                                            .copyWith(
+                                              fontSize: 9,
+                                              color: pool.type == 'Fixed Term'
+                                                  ? BirrTheme.secondary
+                                                  : BirrTheme.onSurfaceVariant,
+                                            ),
                                       ),
                                     ),
                                     const SizedBox(height: 6),
                                     Text(
                                       pool.title,
-                                      style: BirrTheme.getHeadlineMdMobile(context).copyWith(
-                                        fontWeight: FontWeight.bold,
-                                      ),
+                                      style: BirrTheme.getHeadlineMdMobile(
+                                        context,
+                                      ).copyWith(fontWeight: FontWeight.bold),
                                     ),
                                   ],
                                 ),
@@ -428,10 +450,11 @@ class DashboardScreen extends StatelessWidget {
                                   children: [
                                     Text(
                                       '${pool.yieldRate}%',
-                                      style: BirrTheme.getHeadlineMd(context).copyWith(
-                                        color: BirrTheme.primary,
-                                        fontWeight: FontWeight.bold,
-                                      ),
+                                      style: BirrTheme.getHeadlineMd(context)
+                                          .copyWith(
+                                            color: BirrTheme.primary,
+                                            fontWeight: FontWeight.bold,
+                                          ),
                                     ),
                                     Text(
                                       'p.a.',
@@ -460,8 +483,12 @@ class DashboardScreen extends StatelessWidget {
                               borderRadius: BorderRadius.circular(4),
                               child: LinearProgressIndicator(
                                 value: pool.progress,
-                                backgroundColor: BirrTheme.primary.withOpacity(0.1),
-                                valueColor: const AlwaysStoppedAnimation<Color>(BirrTheme.primary),
+                                backgroundColor: BirrTheme.primary.withOpacity(
+                                  0.1,
+                                ),
+                                valueColor: const AlwaysStoppedAnimation<Color>(
+                                  BirrTheme.primary,
+                                ),
                                 minHeight: 6,
                               ),
                             ),
@@ -487,14 +514,18 @@ class DashboardScreen extends StatelessWidget {
                                     Navigator.push(
                                       context,
                                       MaterialPageRoute(
-                                        builder: (context) => InvestDetailScreen(pool: pool),
+                                        builder: (context) =>
+                                            InvestDetailScreen(pool: pool),
                                       ),
                                     );
                                   },
                                   style: ElevatedButton.styleFrom(
                                     backgroundColor: BirrTheme.primary,
                                     foregroundColor: Colors.white,
-                                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 16,
+                                      vertical: 8,
+                                    ),
                                     shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(8),
                                     ),
@@ -502,9 +533,9 @@ class DashboardScreen extends StatelessWidget {
                                   ),
                                   child: Text(
                                     'Invest',
-                                    style: BirrTheme.getLabelBold(context).copyWith(
-                                      color: Colors.white,
-                                    ),
+                                    style: BirrTheme.getLabelBold(
+                                      context,
+                                    ).copyWith(color: Colors.white),
                                   ),
                                 ),
                               ],
@@ -538,16 +569,16 @@ class DashboardScreen extends StatelessWidget {
                           children: [
                             Text(
                               'Secure and Guaranteed',
-                              style: BirrTheme.getLabelBold(context).copyWith(
-                                color: BirrTheme.secondary,
-                              ),
+                              style: BirrTheme.getLabelBold(
+                                context,
+                              ).copyWith(color: BirrTheme.secondary),
                             ),
                             const SizedBox(height: 2),
                             Text(
                               'All treasury bills are backed by the National Bank of Ethiopia.',
-                              style: BirrTheme.getLabelMd(context).copyWith(
-                                color: BirrTheme.onSurfaceVariant,
-                              ),
+                              style: BirrTheme.getLabelMd(
+                                context,
+                              ).copyWith(color: BirrTheme.onSurfaceVariant),
                             ),
                           ],
                         ),
@@ -602,16 +633,16 @@ class DashboardScreen extends StatelessWidget {
                 const SizedBox(height: 20),
                 Text(
                   'Withdraw to Telebirr',
-                  style: BirrTheme.getHeadlineLgMobile(context).copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: BirrTheme.getHeadlineLgMobile(
+                    context,
+                  ).copyWith(fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 6),
                 Text(
                   'Enter the amount you wish to withdraw to your linked Telebirr wallet (${appState.telebirrNumber ?? "Not Connected"}).',
-                  style: BirrTheme.getBodyMd(context).copyWith(
-                    color: BirrTheme.onSurfaceVariant,
-                  ),
+                  style: BirrTheme.getBodyMd(
+                    context,
+                  ).copyWith(color: BirrTheme.onSurfaceVariant),
                 ),
                 const SizedBox(height: 20),
                 TextFormField(
@@ -644,7 +675,9 @@ class DashboardScreen extends StatelessWidget {
                         onPressed: () => Navigator.pop(context),
                         style: OutlinedButton.styleFrom(
                           foregroundColor: BirrTheme.onSurfaceVariant,
-                          side: const BorderSide(color: BirrTheme.outlineVariant),
+                          side: const BorderSide(
+                            color: BirrTheme.outlineVariant,
+                          ),
                           padding: const EdgeInsets.symmetric(vertical: 16),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12),
@@ -664,7 +697,9 @@ class DashboardScreen extends StatelessWidget {
                             if (success) {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
-                                  content: Text('Successfully withdrew ETB ${amt.toStringAsFixed(0)} to Telebirr!'),
+                                  content: Text(
+                                    'Successfully withdrew ETB ${amt.toStringAsFixed(0)} to Telebirr!',
+                                  ),
                                   backgroundColor: BirrTheme.primaryContainer,
                                 ),
                               );
@@ -710,9 +745,9 @@ class InvestMarketScreen extends StatelessWidget {
         elevation: 0,
         title: Text(
           'Investment Markets',
-          style: BirrTheme.getHeadlineLg(context).copyWith(
-            fontWeight: FontWeight.bold,
-          ),
+          style: BirrTheme.getHeadlineLg(
+            context,
+          ).copyWith(fontWeight: FontWeight.bold),
         ),
       ),
       body: SafeArea(
@@ -723,9 +758,9 @@ class InvestMarketScreen extends StatelessWidget {
             children: [
               Text(
                 'Available Treasury Bills',
-                style: BirrTheme.getHeadlineMdMobile(context).copyWith(
-                  color: BirrTheme.onSurfaceVariant,
-                ),
+                style: BirrTheme.getHeadlineMdMobile(
+                  context,
+                ).copyWith(color: BirrTheme.onSurfaceVariant),
               ),
               const SizedBox(height: 16),
               Expanded(
@@ -763,35 +798,36 @@ class InvestMarketScreen extends StatelessWidget {
                                 ),
                                 child: Text(
                                   pool.type.toUpperCase(),
-                                  style: BirrTheme.getLabelBold(context).copyWith(
-                                    fontSize: 9,
-                                    color: pool.type == 'Fixed Term'
-                                        ? BirrTheme.secondary
-                                        : BirrTheme.onSurfaceVariant,
-                                  ),
+                                  style: BirrTheme.getLabelBold(context)
+                                      .copyWith(
+                                        fontSize: 9,
+                                        color: pool.type == 'Fixed Term'
+                                            ? BirrTheme.secondary
+                                            : BirrTheme.onSurfaceVariant,
+                                      ),
                                 ),
                               ),
                               Text(
                                 '${pool.yieldRate}% Yield p.a.',
-                                style: BirrTheme.getLabelBold(context).copyWith(
-                                  color: BirrTheme.primary,
-                                ),
+                                style: BirrTheme.getLabelBold(
+                                  context,
+                                ).copyWith(color: BirrTheme.primary),
                               ),
                             ],
                           ),
                           const SizedBox(height: 12),
                           Text(
                             pool.title,
-                            style: BirrTheme.getHeadlineMd(context).copyWith(
-                              fontWeight: FontWeight.bold,
-                            ),
+                            style: BirrTheme.getHeadlineMd(
+                              context,
+                            ).copyWith(fontWeight: FontWeight.bold),
                           ),
                           const SizedBox(height: 4),
                           Text(
                             'Backed by the Federal Government of Ethiopia. Term: ${pool.termInDays} Days.',
-                            style: BirrTheme.getBodyMd(context).copyWith(
-                              color: BirrTheme.onSurfaceVariant,
-                            ),
+                            style: BirrTheme.getBodyMd(
+                              context,
+                            ).copyWith(color: BirrTheme.onSurfaceVariant),
                           ),
                           const SizedBox(height: 16),
                           Row(
@@ -815,14 +851,18 @@ class InvestMarketScreen extends StatelessWidget {
                                   Navigator.push(
                                     context,
                                     MaterialPageRoute(
-                                      builder: (context) => InvestDetailScreen(pool: pool),
+                                      builder: (context) =>
+                                          InvestDetailScreen(pool: pool),
                                     ),
                                   );
                                 },
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: BirrTheme.primary,
                                   foregroundColor: Colors.white,
-                                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 20,
+                                    vertical: 10,
+                                  ),
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(10),
                                   ),
@@ -830,9 +870,9 @@ class InvestMarketScreen extends StatelessWidget {
                                 ),
                                 child: Text(
                                   'Details & Buy',
-                                  style: BirrTheme.getLabelBold(context).copyWith(
-                                    color: Colors.white,
-                                  ),
+                                  style: BirrTheme.getLabelBold(
+                                    context,
+                                  ).copyWith(color: Colors.white),
                                 ),
                               ),
                             ],
@@ -841,7 +881,6 @@ class InvestMarketScreen extends StatelessWidget {
                       ),
                     );
                   },
-                  ),
                 ),
               ),
             ],
@@ -867,9 +906,9 @@ class ProfileScreen extends StatelessWidget {
         elevation: 0,
         title: Text(
           'Profile Settings',
-          style: BirrTheme.getHeadlineLg(context).copyWith(
-            fontWeight: FontWeight.bold,
-          ),
+          style: BirrTheme.getHeadlineLg(
+            context,
+          ).copyWith(fontWeight: FontWeight.bold),
         ),
       ),
       body: SafeArea(
@@ -898,9 +937,9 @@ class ProfileScreen extends StatelessWidget {
                     const SizedBox(height: 16),
                     Text(
                       appState.userName,
-                      style: BirrTheme.getHeadlineLg(context).copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                      style: BirrTheme.getHeadlineLg(
+                        context,
+                      ).copyWith(fontWeight: FontWeight.bold),
                     ),
                     const SizedBox(height: 4),
                     Text(
@@ -911,13 +950,67 @@ class ProfileScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 32),
-              
+              const SizedBox(height: 32),
+
+              // Action Buttons Row
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const EditProfileScreen(),
+                        ),
+                      ),
+                      icon: const Icon(Icons.edit_outlined, size: 16),
+                      label: const Text('Edit Profile'),
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: BirrTheme.primary,
+                        side: const BorderSide(color: BirrTheme.primary),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const AdminDashboardScreen(),
+                        ),
+                      ),
+                      icon: const Icon(
+                        Icons.admin_panel_settings_outlined,
+                        size: 16,
+                      ),
+                      label: const Text('Admin Panel'),
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: BirrTheme.primaryContainer,
+                        side: const BorderSide(
+                          color: BirrTheme.primaryContainer,
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 20),
+
               // Profile Details
               Container(
                 decoration: BoxDecoration(
                   color: BirrTheme.surfaceContainerLowest,
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: BirrTheme.outlineVariant.withOpacity(0.4)),
+                  border: Border.all(
+                    color: BirrTheme.outlineVariant.withOpacity(0.4),
+                  ),
                 ),
                 child: Column(
                   children: [
@@ -946,7 +1039,7 @@ class ProfileScreen extends StatelessWidget {
                 ),
               ),
               const Spacer(),
-              
+
               // Logout/Reset Option
               SizedBox(
                 width: double.infinity,
@@ -954,7 +1047,11 @@ class ProfileScreen extends StatelessWidget {
                 child: OutlinedButton(
                   onPressed: () {
                     // Navigate back to Splash Screen
-                    Navigator.pushNamedAndRemoveUntil(context, '/', (route) => false);
+                    Navigator.pushNamedAndRemoveUntil(
+                      context,
+                      '/',
+                      (route) => false,
+                    );
                   },
                   style: OutlinedButton.styleFrom(
                     foregroundColor: BirrTheme.error,
@@ -965,9 +1062,9 @@ class ProfileScreen extends StatelessWidget {
                   ),
                   child: Text(
                     'Logout / Reset App',
-                    style: BirrTheme.getLabelBold(context).copyWith(
-                      color: BirrTheme.error,
-                    ),
+                    style: BirrTheme.getLabelBold(
+                      context,
+                    ).copyWith(color: BirrTheme.error),
                   ),
                 ),
               ),
@@ -996,10 +1093,7 @@ class ProfileScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  title,
-                  style: BirrTheme.getLabelMd(context),
-                ),
+                Text(title, style: BirrTheme.getLabelMd(context)),
                 const SizedBox(height: 2),
                 Text(
                   value,
