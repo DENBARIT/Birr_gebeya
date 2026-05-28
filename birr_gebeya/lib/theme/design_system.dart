@@ -26,12 +26,14 @@ class BirrTheme {
 
   // Custom Elevation Shadow
   static List<BoxShadow> get softShadow => [
-        BoxShadow(
-          color: const Color(0xFF00478D).withOpacity(0.04), // Subtle blue-tinted shadow
-          blurRadius: 12,
-          offset: const Offset(0, 4),
-        )
-      ];
+    BoxShadow(
+      color: const Color(
+        0xFF00478D,
+      ).withOpacity(0.04), // Subtle blue-tinted shadow
+      blurRadius: 12,
+      offset: const Offset(0, 4),
+    ),
+  ];
 
   // Text Styling
   static TextStyle getDisplayCurrency(BuildContext context) {
@@ -92,7 +94,7 @@ class BirrTheme {
     );
   }
 
-  static TextStyle getLabelBold(BuildContext context) {
+  static TextStyle getLabelBold([BuildContext? context]) {
     return GoogleFonts.notoSans(
       fontSize: 12,
       fontWeight: FontWeight.w600,
@@ -101,7 +103,7 @@ class BirrTheme {
     );
   }
 
-  static TextStyle getLabelMd(BuildContext context) {
+  static TextStyle getLabelMd([BuildContext? context]) {
     return GoogleFonts.notoSans(
       fontSize: 12,
       fontWeight: FontWeight.w400,
