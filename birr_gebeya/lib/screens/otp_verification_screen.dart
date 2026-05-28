@@ -1,12 +1,16 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import '../theme/design_system.dart';
-import 'connect_telebirr_screen.dart';
 
 class OtpVerificationScreen extends StatefulWidget {
-  final String phoneNumber;
+  final String contactValue;
+  final String channel;
 
-  const OtpVerificationScreen({super.key, required this.phoneNumber});
+  const OtpVerificationScreen({
+    super.key,
+    required this.contactValue,
+    required this.channel,
+  });
 
   @override
   State<OtpVerificationScreen> createState() => _OtpVerificationScreenState();
@@ -14,8 +18,11 @@ class OtpVerificationScreen extends StatefulWidget {
 
 class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
   final List<FocusNode> _focusNodes = List.generate(6, (_) => FocusNode());
-  final List<TextEditingController> _controllers = List.generate(6, (_) => TextEditingController());
-  
+  final List<TextEditingController> _controllers = List.generate(
+    6,
+    (_) => TextEditingController(),
+  );
+
   // Timer configurations
   int _secondsRemaining = 45;
   Timer? _timer;
@@ -90,13 +97,8 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
       return;
     }
 
-    // Success transition to Connect Telebirr screen
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) => ConnectTelebirrScreen(phoneNumber: widget.phoneNumber),
-      ),
-    );
+    // Success transition back to the caller.
+    Navigator.of(context).pop(true);
   }
 
   @override
@@ -112,10 +114,9 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
         ),
         title: Text(
           'Verification',
-          style: BirrTheme.getHeadlineLgMobile(context).copyWith(
-            color: BirrTheme.primary,
-            fontWeight: FontWeight.w800,
-          ),
+          style: BirrTheme.getHeadlineLgMobile(
+            context,
+          ).copyWith(color: BirrTheme.primary, fontWeight: FontWeight.w800),
         ),
       ),
       body: SafeArea(
@@ -124,7 +125,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
           child: Column(
             children: [
               const SizedBox(height: 24.0),
-              
+
               // Lock icon Hero
               Center(
                 child: Container(
@@ -141,26 +142,26 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                   ),
                 ),
               ),
-              
+
               const SizedBox(height: 32.0),
-              
+
               // Title and subtitle
               Text(
                 'Enter verification code',
-                style: BirrTheme.getHeadlineLgMobile(context).copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
+                style: BirrTheme.getHeadlineLgMobile(
+                  context,
+                ).copyWith(fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 8.0),
               Text(
-                'Sent to ${widget.phoneNumber}',
-                style: BirrTheme.getBodyMd(context).copyWith(
-                  color: BirrTheme.onSurfaceVariant,
-                ),
+                'Sent to ${widget.contactValue}',
+                style: BirrTheme.getBodyMd(
+                  context,
+                ).copyWith(color: BirrTheme.onSurfaceVariant),
               ),
-              
+
               const SizedBox(height: 40.0),
-              
+
               // OTP digits grid
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -174,9 +175,9 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                       keyboardType: TextInputType.number,
                       textAlign: TextAlign.center,
                       maxLength: 1,
-                      style: BirrTheme.getHeadlineMd(context).copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                      style: BirrTheme.getHeadlineMd(
+                        context,
+                      ).copyWith(fontWeight: FontWeight.bold),
                       onChanged: (value) {
                         if (value.isNotEmpty) {
                           if (index < 5) {
@@ -193,34 +194,41 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                       },
                       decoration: InputDecoration(
                         counterText: '',
-                        contentPadding: const EdgeInsets.symmetric(vertical: 14.0),
+                        contentPadding: const EdgeInsets.symmetric(
+                          vertical: 14.0,
+                        ),
                         fillColor: Colors.white,
                         filled: true,
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(color: BirrTheme.outlineVariant),
+                          borderSide: const BorderSide(
+                            color: BirrTheme.outlineVariant,
+                          ),
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(color: BirrTheme.primary, width: 2.0),
+                          borderSide: const BorderSide(
+                            color: BirrTheme.primary,
+                            width: 2.0,
+                          ),
                         ),
                       ),
                     ),
                   );
                 }),
               ),
-              
+
               const SizedBox(height: 32.0),
-              
+
               // Timer Display
               Column(
                 children: [
                   if (!_canResend)
                     Text(
                       'Resend in 0:${_secondsRemaining < 10 ? '0' : ''}$_secondsRemaining',
-                      style: BirrTheme.getLabelMd(context).copyWith(
-                        color: BirrTheme.onSurfaceVariant,
-                      ),
+                      style: BirrTheme.getLabelMd(
+                        context,
+                      ).copyWith(color: BirrTheme.onSurfaceVariant),
                     ),
                   if (_canResend)
                     Text(
@@ -236,16 +244,22 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                     child: Text(
                       'Resend Code',
                       style: BirrTheme.getLabelBold(context).copyWith(
-                        color: _canResend ? BirrTheme.secondary : BirrTheme.secondary.withAlpha((0.4 * 255).round()),
-                        decoration: _canResend ? TextDecoration.underline : TextDecoration.none,
+                        color: _canResend
+                            ? BirrTheme.secondary
+                            : BirrTheme.secondary.withAlpha(
+                                (0.4 * 255).round(),
+                              ),
+                        decoration: _canResend
+                            ? TextDecoration.underline
+                            : TextDecoration.none,
                       ),
                     ),
                   ),
                 ],
               ),
-              
+
               const Spacer(),
-              
+
               // Action Button Verify
               SizedBox(
                 width: double.infinity,

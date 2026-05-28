@@ -117,6 +117,23 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  void updateProfile({
+    String? userName,
+    String? email,
+    String? telebirrNumber,
+  }) {
+    if (userName != null) {
+      this.userName = userName;
+    }
+    if (email != null) {
+      this.email = email;
+    }
+    if (telebirrNumber != null) {
+      this.telebirrNumber = telebirrNumber;
+    }
+    notifyListeners();
+  }
+
   bool addInvestment(TBillPool pool, double amount) {
     if (amount < pool.minInvestment) return false;
 
