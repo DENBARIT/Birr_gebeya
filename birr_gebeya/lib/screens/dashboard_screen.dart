@@ -1,11 +1,18 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
 import '../theme/design_system.dart';
 import '../models/app_state.dart';
 import '../models/investment_pool.dart';
+// imports intentionally omitted: keep code minimal and avoid unused imports
 import 'invest_detail_screen.dart';
 import 'portfolio_screen.dart';
 import 'notifications_screen.dart';
+import 'splash_screen.dart';
 
 class AppNavigationShell extends StatefulWidget {
   const AppNavigationShell({super.key});
@@ -22,80 +29,53 @@ class AppNavigationShellState extends State<AppNavigationShell> {
   @override
   void initState() {
     super.initState();
-    _pages = [
-      const DashboardScreen(),
-      const InvestMarketScreen(),
-      const PortfolioScreen(),
-      const NotificationsScreen(),
-      const ProfileScreen(),
+    _pages = const [
+      DashboardScreen(),
+      InvestMarketScreen(),
+      PortfolioScreen(),
+      NotificationsScreen(),
+      ProfileScreen(),
     ];
   }
 
-  void onItemTapped(int index) {
+  void _onItemTapped(int index) {
     setState(() {
       _selectedIndex = index;
     });
   }
 
+  void onItemTapped(int index) => _onItemTapped(index);
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: IndexedStack(
-        index: _selectedIndex,
-        children: _pages,
-      ),
-      bottomNavigationBar: Container(
-        decoration: BoxDecoration(
-          border: Border(
-            top: BorderSide(
-              color: BirrTheme.outlineVariant.withOpacity(0.3),
-              width: 1.0,
-            ),
+      body: IndexedStack(index: _selectedIndex, children: _pages),
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: _selectedIndex,
+        onTap: _onItemTapped,
+        type: BottomNavigationBarType.fixed,
+        items: const [
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home_outlined),
+            label: 'Home',
           ),
-        ),
-        child: BottomNavigationBar(
-          currentIndex: _selectedIndex,
-          onTap: _onItemTapped,
-          type: BottomNavigationBarType.fixed,
-          backgroundColor: BirrTheme.surface,
-          selectedItemColor: BirrTheme.primary,
-          unselectedItemColor: BirrTheme.onSurfaceVariant,
-          selectedLabelStyle: BirrTheme.getLabelBold(context).copyWith(
-            color: BirrTheme.primary,
-            fontSize: 11,
+          BottomNavigationBarItem(
+            icon: Icon(Icons.account_balance_wallet_outlined),
+            label: 'Invest',
           ),
-          unselectedLabelStyle: BirrTheme.getLabelBold(context).copyWith(
-            color: BirrTheme.onSurfaceVariant,
-            fontSize: 11,
+          BottomNavigationBarItem(
+            icon: Icon(Icons.pie_chart_outline),
+            label: 'Portfolio',
           ),
-          items: const [
-            BottomNavigationBarItem(
-              icon: Icon(Icons.home_outlined),
-              activeIcon: Icon(Icons.home, color: BirrTheme.primary),
-              label: 'Home',
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.account_balance_wallet_outlined),
-              activeIcon: Icon(Icons.account_balance_wallet, color: BirrTheme.primary),
-              label: 'Invest',
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.pie_chart_outline),
-              activeIcon: Icon(Icons.pie_chart, color: BirrTheme.primary),
-              label: 'Portfolio',
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.notifications_outlined),
-              activeIcon: Icon(Icons.notifications, color: BirrTheme.primary),
-              label: 'Alerts',
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.person_outline),
-              activeIcon: Icon(Icons.person, color: BirrTheme.primary),
-              label: 'Profile',
-            ),
-          ],
-        ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.notifications_outlined),
+            label: 'Alerts',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person_outline),
+            label: 'Profile',
+          ),
+        ],
       ),
     );
   }
@@ -106,7 +86,7 @@ class DashboardScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final appState = Provider.of<AppState>(context);
+    final appState = context.watch<AppState>();
 
     return Scaffold(
       backgroundColor: BirrTheme.background,
@@ -114,31 +94,11 @@ class DashboardScreen extends StatelessWidget {
         automaticallyImplyLeading: false,
         backgroundColor: BirrTheme.surface,
         elevation: 0,
-        title: Row(
-          children: [
-            Container(
-              width: 38,
-              height: 38,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(color: BirrTheme.outlineVariant.withOpacity(0.5)),
-                image: const DecorationImage(
-                  image: NetworkImage(
-                    'https://lh3.googleusercontent.com/aida-public/AB6AXuCrRmXq_qtBefFzGuF1HQ2qejzQTXURcb58rPpoF-a1RK_e79lwyykK7X4LMtCO41V5EOGwB8-QeXj-vI-wihwX6eHrHOlbolNzOLE_Po4EFnAodFahtvelQAtwmSjncFHP6lHOyznz0wqC6xoCUrb7BuO6_PXy4ZTDTTt-cW7QUJaVT5T9ifT1yT7DX-TAHYJvlh9ZqqJFZi6GMTTPVQo8blcqgBQ2pPAE-lItYzJ5wnYgDLQ1ALbn-xYyMExyZuz_RRGaiCNajQ',
-                  ),
-                  fit: BoxFit.cover,
-                ),
-              ),
-            ),
-            const SizedBox(width: 12),
-            Text(
-              'ብር Gebeya',
-              style: BirrTheme.getHeadlineLgMobile(context).copyWith(
-                color: BirrTheme.primary,
-                fontWeight: FontWeight.w800,
-              ),
-            ),
-          ],
+        title: Text(
+          'ብር Gebeya',
+          style: BirrTheme.getHeadlineLgMobile(
+            context,
+          ).copyWith(color: BirrTheme.primary, fontWeight: FontWeight.w800),
         ),
         actions: [
           Container(
@@ -150,15 +110,22 @@ class DashboardScreen extends StatelessWidget {
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(20),
                 ),
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-              ),
-              child: Text(
-                'አማርኛ',
-                style: BirrTheme.getLabelBold(context).copyWith(
-                  color: BirrTheme.primary,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 4,
                 ),
               ),
+              child: Text(
+                'English',
+                style: BirrTheme.getLabelBold(
+                  context,
+                ).copyWith(color: BirrTheme.primary),
+              ),
             ),
+          ),
+          IconButton(
+            onPressed: () => context.read<AppState>().refreshFromSupabase(),
+            icon: const Icon(Icons.refresh),
           ),
         ],
       ),
@@ -169,22 +136,20 @@ class DashboardScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Greeting Section
                 Text(
                   'Good morning,',
-                  style: BirrTheme.getBodyMd(context).copyWith(
-                    color: BirrTheme.onSurfaceVariant,
-                  ),
+                  style: BirrTheme.getBodyMd(
+                    context,
+                  ).copyWith(color: BirrTheme.onSurfaceVariant),
                 ),
+                const SizedBox(height: 4),
                 Text(
                   '${appState.userName} 👋',
-                  style: BirrTheme.getHeadlineLg(context).copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: BirrTheme.getHeadlineLg(
+                    context,
+                  ).copyWith(fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 20),
-
-                // Summary Card
                 Container(
                   width: double.infinity,
                   padding: const EdgeInsets.all(20),
@@ -196,7 +161,7 @@ class DashboardScreen extends StatelessWidget {
                         color: BirrTheme.primary.withOpacity(0.2),
                         blurRadius: 10,
                         offset: const Offset(0, 4),
-                      )
+                      ),
                     ],
                   ),
                   child: Stack(
@@ -223,9 +188,9 @@ class DashboardScreen extends StatelessWidget {
                           const SizedBox(height: 4),
                           Text(
                             'ETB ${appState.totalInvested.toStringAsFixed(0)}',
-                            style: BirrTheme.getDisplayCurrency(context).copyWith(
-                              color: Colors.white,
-                            ),
+                            style: BirrTheme.getDisplayCurrency(
+                              context,
+                            ).copyWith(color: Colors.white),
                           ),
                           const SizedBox(height: 20),
                           Container(
@@ -241,17 +206,21 @@ class DashboardScreen extends StatelessWidget {
                                   children: [
                                     Text(
                                       'Expected Return',
-                                      style: BirrTheme.getLabelMd(context).copyWith(
-                                        color: Colors.white.withOpacity(0.8),
-                                      ),
+                                      style: BirrTheme.getLabelMd(context)
+                                          .copyWith(
+                                            color: Colors.white.withOpacity(
+                                              0.8,
+                                            ),
+                                          ),
                                     ),
                                     const SizedBox(height: 2),
                                     Text(
                                       'ETB ${appState.expectedReturn.toStringAsFixed(0)}',
-                                      style: BirrTheme.getHeadlineMd(context).copyWith(
-                                        color: const Color(0xFF9AEDCF),
-                                        fontWeight: FontWeight.bold,
-                                      ),
+                                      style: BirrTheme.getHeadlineMd(context)
+                                          .copyWith(
+                                            color: const Color(0xFF9AEDCF),
+                                            fontWeight: FontWeight.bold,
+                                          ),
                                     ),
                                   ],
                                 ),
@@ -262,19 +231,21 @@ class DashboardScreen extends StatelessWidget {
                                   children: [
                                     Text(
                                       'Next Maturity',
-                                      style: BirrTheme.getLabelMd(context).copyWith(
-                                        color: Colors.white.withOpacity(0.8),
-                                      ),
+                                      style: BirrTheme.getLabelMd(context)
+                                          .copyWith(
+                                            color: Colors.white.withOpacity(
+                                              0.8,
+                                            ),
+                                          ),
                                     ),
                                     const SizedBox(height: 2),
                                     Text(
-                                      appState.holdings.isEmpty
-                                          ? 'None'
-                                          : '${appState.nextMaturityDays} days',
-                                      style: BirrTheme.getHeadlineMd(context).copyWith(
-                                        color: Colors.white,
-                                        fontWeight: FontWeight.bold,
-                                      ),
+                                      '${appState.nextMaturityDays} Days',
+                                      style: BirrTheme.getHeadlineMd(context)
+                                          .copyWith(
+                                            color: const Color(0xFF9AEDCF),
+                                            fontWeight: FontWeight.bold,
+                                          ),
                                     ),
                                   ],
                                 ),
@@ -287,275 +258,134 @@ class DashboardScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 20),
-
-                // Quick Action Buttons
-                Row(
-                  children: [
-                    Expanded(
-                      child: ElevatedButton.icon(
-                        onPressed: () {
-                          // Programmatically switch to InvestMarketScreen index (1)
-                          final shellState = context.findAncestorStateOfType<AppNavigationShellState>();
-                          if (shellState != null) {
-                            shellState._onItemTapped(1);
-                          }
-                        },
-                        icon: const Icon(Icons.add_circle_outline, size: 20),
-                        label: const Text('New Investment'),
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: BirrTheme.primary,
-                          foregroundColor: Colors.white,
-                          padding: const EdgeInsets.symmetric(vertical: 14),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          elevation: 0,
-                          textStyle: BirrTheme.getLabelBold(context),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: OutlinedButton.icon(
-                        onPressed: () => _showWithdrawDialog(context, appState),
-                        icon: const Icon(Icons.account_balance_wallet_outlined, size: 20),
-                        label: const Text('Withdraw'),
-                        style: OutlinedButton.styleFrom(
-                          foregroundColor: BirrTheme.secondary,
-                          side: const BorderSide(color: BirrTheme.secondary),
-                          padding: const EdgeInsets.symmetric(vertical: 14),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          textStyle: BirrTheme.getLabelBold(context),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 28),
-
-                // Active Treasury Bills Title
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      'Active Treasury Bills',
-                      style: BirrTheme.getHeadlineMd(context).copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    TextButton(
-                      onPressed: () {
-                        final shellState = context.findAncestorStateOfType<AppNavigationShellState>();
-                        if (shellState != null) {
-                          shellState._onItemTapped(1);
-                        }
-                      },
-                      child: Text(
-                        'View All',
-                        style: BirrTheme.getLabelBold(context).copyWith(
-                          color: BirrTheme.primary,
-                        ),
-                      ),
-                    ),
-                  ],
+                Text(
+                  'Treasury bill pools',
+                  style: BirrTheme.getHeadlineMd(
+                    context,
+                  ).copyWith(fontWeight: FontWeight.w700),
                 ),
                 const SizedBox(height: 12),
-
-                // Horizontal List of T-Bills
-                SizedBox(
-                  height: 195,
-                  child: ListView.builder(
-                    scrollDirection: Axis.horizontal,
-                    itemCount: appState.pools.length,
-                    itemBuilder: (context, index) {
-                      final pool = appState.pools[index];
-                      return Container(
-                        width: 290,
-                        margin: const EdgeInsets.only(right: 16, bottom: 4),
-                        padding: const EdgeInsets.all(16),
-                        decoration: BoxDecoration(
-                          color: BirrTheme.surfaceContainerLowest,
-                          borderRadius: BorderRadius.circular(16),
-                          border: Border.all(
-                            color: BirrTheme.outlineVariant.withOpacity(0.4),
+                ...appState.pools.map((pool) {
+                  return Container(
+                    margin: const EdgeInsets.only(bottom: 12),
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: BirrTheme.surface,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Expanded(
+                              child: Text(
+                                pool.title,
+                                style: BirrTheme.getHeadlineMd(
+                                  context,
+                                ).copyWith(fontWeight: FontWeight.w700),
+                              ),
+                            ),
+                            Text(
+                              '${pool.yieldRate.toStringAsFixed(1)}%',
+                              style: BirrTheme.getHeadlineMd(context).copyWith(
+                                color: BirrTheme.primary,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          '${pool.termInDays} days • Min ETB ${pool.minInvestment.toStringAsFixed(0)}',
+                          style: BirrTheme.getBodyMd(
+                            context,
+                          ).copyWith(color: BirrTheme.onSurfaceVariant),
+                        ),
+                        const SizedBox(height: 8),
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(8),
+                          child: LinearProgressIndicator(
+                            value: pool.progress,
+                            minHeight: 8,
+                            valueColor: const AlwaysStoppedAnimation<Color>(
+                              BirrTheme.primary,
+                            ),
+                            backgroundColor: BirrTheme.surfaceContainerLow,
                           ),
-                          boxShadow: BirrTheme.softShadow,
                         ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Container(
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 8,
-                                        vertical: 2,
-                                      ),
-                                      decoration: BoxDecoration(
-                                        color: pool.type == 'Fixed Term'
-                                            ? const Color(0xFFFDD8B1).withOpacity(0.4)
-                                            : BirrTheme.surfaceContainerLow,
-                                        borderRadius: BorderRadius.circular(4),
-                                      ),
-                                      child: Text(
-                                        pool.type.toUpperCase(),
-                                        style: BirrTheme.getLabelBold(context).copyWith(
-                                          fontSize: 9,
-                                          color: pool.type == 'Fixed Term'
-                                              ? BirrTheme.secondary
-                                              : BirrTheme.onSurfaceVariant,
-                                        ),
-                                      ),
-                                    ),
-                                    const SizedBox(height: 6),
-                                    Text(
-                                      pool.title,
-                                      style: BirrTheme.getHeadlineMdMobile(context).copyWith(
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
-                                  ],
+                        const SizedBox(height: 8),
+                        Align(
+                          alignment: Alignment.centerRight,
+                          child: ElevatedButton(
+                            onPressed: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) =>
+                                      InvestDetailScreen(pool: pool),
                                 ),
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.end,
-                                  children: [
-                                    Text(
-                                      '${pool.yieldRate}%',
-                                      style: BirrTheme.getHeadlineMd(context).copyWith(
-                                        color: BirrTheme.primary,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
-                                    Text(
-                                      'p.a.',
-                                      style: BirrTheme.getLabelMd(context),
-                                    ),
-                                  ],
-                                ),
-                              ],
-                            ),
-                            const Spacer(),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(
-                                  'Pool Progress',
-                                  style: BirrTheme.getLabelMd(context),
-                                ),
-                                Text(
-                                  '${(pool.progress * 100).toStringAsFixed(0)}%',
-                                  style: BirrTheme.getLabelBold(context),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 6),
-                            ClipRRect(
-                              borderRadius: BorderRadius.circular(4),
-                              child: LinearProgressIndicator(
-                                value: pool.progress,
-                                backgroundColor: BirrTheme.primary.withOpacity(0.1),
-                                valueColor: const AlwaysStoppedAnimation<Color>(BirrTheme.primary),
-                                minHeight: 6,
-                              ),
-                            ),
-                            const SizedBox(height: 12),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      'Min Investment',
-                                      style: BirrTheme.getLabelMd(context),
-                                    ),
-                                    Text(
-                                      'ETB ${pool.minInvestment.toStringAsFixed(0)}',
-                                      style: BirrTheme.getLabelBold(context),
-                                    ),
-                                  ],
-                                ),
-                                ElevatedButton(
-                                  onPressed: () {
-                                    Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                        builder: (context) => InvestDetailScreen(pool: pool),
-                                      ),
-                                    );
-                                  },
-                                  style: ElevatedButton.styleFrom(
-                                    backgroundColor: BirrTheme.primary,
-                                    foregroundColor: Colors.white,
-                                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(8),
-                                    ),
-                                    elevation: 0,
-                                  ),
-                                  child: Text(
-                                    'Invest',
-                                    style: BirrTheme.getLabelBold(context).copyWith(
-                                      color: Colors.white,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ],
+                              );
+                            },
+                            child: const Text('Invest'),
+                          ),
                         ),
-                      );
-                    },
-                  ),
+                      ],
+                    ),
+                  );
+                }),
+                const SizedBox(height: 16),
+                Text(
+                  'Your holdings',
+                  style: BirrTheme.getHeadlineMd(
+                    context,
+                  ).copyWith(fontWeight: FontWeight.w700),
                 ),
-                const SizedBox(height: 24),
-
-                // Compliance info section
-                Container(
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFFFDAD4).withOpacity(0.6),
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Row(
-                    children: [
-                      const Icon(
-                        Icons.info_outline,
-                        color: BirrTheme.secondary,
-                        size: 28,
+                const SizedBox(height: 8),
+                if (appState.holdings.isEmpty)
+                  Container(
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: BirrTheme.surface,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Text(
+                      'No holdings yet.',
+                      style: BirrTheme.getBodyMd(
+                        context,
+                      ).copyWith(color: BirrTheme.onSurfaceVariant),
+                    ),
+                  )
+                else
+                  ...appState.holdings.map(
+                    (h) => Container(
+                      margin: const EdgeInsets.only(bottom: 10),
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: BirrTheme.surface,
+                        borderRadius: BorderRadius.circular(12),
                       ),
-                      const SizedBox(width: 14),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'Secure and Guaranteed',
-                              style: BirrTheme.getLabelBold(context).copyWith(
-                                color: BirrTheme.secondary,
-                              ),
-                            ),
-                            const SizedBox(height: 2),
-                            Text(
-                              'All treasury bills are backed by the National Bank of Ethiopia.',
-                              style: BirrTheme.getLabelMd(context).copyWith(
-                                color: BirrTheme.onSurfaceVariant,
-                              ),
-                            ),
-                          ],
-                        ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            h.title,
+                            style: BirrTheme.getHeadlineMd(
+                              context,
+                            ).copyWith(fontWeight: FontWeight.w700),
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            'ETB ${h.investedAmount.toStringAsFixed(0)} • ${h.termInDays} days',
+                            style: BirrTheme.getBodyMd(
+                              context,
+                            ).copyWith(color: BirrTheme.onSurfaceVariant),
+                          ),
+                        ],
                       ),
-                    ],
+                    ),
                   ),
-                ),
-                const SizedBox(height: 24),
               ],
             ),
           ),
@@ -563,144 +393,370 @@ class DashboardScreen extends StatelessWidget {
       ),
     );
   }
+}
 
-  void _showWithdrawDialog(BuildContext context, AppState appState) {
-    final controller = TextEditingController();
-    final formKey = GlobalKey<FormState>();
+enum InvestBondCategory { treasuryBills, commercialBonds, otherBonds }
 
-    showModalBottomSheet(
+enum InvestReleaseFilter { all, recent, expired }
+
+enum InvestProfitFilter { all, highestFirst, lowestFirst }
+
+enum InvestEntryFilter { all, lowestFirst, highestFirst }
+
+class InvestMarketScreen extends StatefulWidget {
+  const InvestMarketScreen({super.key});
+
+  @override
+  State<InvestMarketScreen> createState() => _InvestMarketScreenState();
+}
+
+class _InvestMarketScreenState extends State<InvestMarketScreen> {
+  InvestBondCategory? _categoryFilter;
+  InvestReleaseFilter _releaseFilter = InvestReleaseFilter.all;
+  InvestProfitFilter _profitFilter = InvestProfitFilter.all;
+  InvestEntryFilter _entryFilter = InvestEntryFilter.all;
+
+  InvestBondCategory _categorizePool(TBillPool pool) {
+    final searchableText = '${pool.id} ${pool.title} ${pool.type}'
+        .toLowerCase();
+    if (searchableText.contains('treasury') ||
+        searchableText.contains('bill') ||
+        searchableText.contains('tbill')) {
+      return InvestBondCategory.treasuryBills;
+    }
+    if (searchableText.contains('commercial bond') ||
+        searchableText.contains('commercial')) {
+      return InvestBondCategory.commercialBonds;
+    }
+    return InvestBondCategory.otherBonds;
+  }
+
+  String _categoryLabel(InvestBondCategory category) {
+    switch (category) {
+      case InvestBondCategory.treasuryBills:
+        return 'Treasury Bills';
+      case InvestBondCategory.commercialBonds:
+        return 'Commercial Bonds';
+      case InvestBondCategory.otherBonds:
+        return 'Other Bonds';
+    }
+  }
+
+  String _releaseLabel(InvestReleaseFilter filter) {
+    switch (filter) {
+      case InvestReleaseFilter.all:
+        return 'All release dates';
+      case InvestReleaseFilter.recent:
+        return 'Recent';
+      case InvestReleaseFilter.expired:
+        return 'Expired';
+    }
+  }
+
+  String _profitLabel(InvestProfitFilter filter) {
+    switch (filter) {
+      case InvestProfitFilter.all:
+        return 'Any profit';
+      case InvestProfitFilter.highestFirst:
+        return 'Highest profit first';
+      case InvestProfitFilter.lowestFirst:
+        return 'Lowest profit first';
+    }
+  }
+
+  String _entryLabel(InvestEntryFilter filter) {
+    switch (filter) {
+      case InvestEntryFilter.all:
+        return 'Any amount';
+      case InvestEntryFilter.lowestFirst:
+        return 'Lowest entry amount';
+      case InvestEntryFilter.highestFirst:
+        return 'Highest entry amount';
+    }
+  }
+
+  bool _matchesRelease(TBillPool pool) {
+    switch (_releaseFilter) {
+      case InvestReleaseFilter.all:
+        return true;
+      case InvestReleaseFilter.recent:
+        return pool.termInDays <= 91;
+      case InvestReleaseFilter.expired:
+        return pool.termInDays > 91;
+    }
+  }
+
+  bool _matchesCategory(TBillPool pool) {
+    var selectedCategory = _categoryFilter;
+    if (selectedCategory == null) {
+      return true;
+    }
+    return _categorizePool(pool) == selectedCategory;
+  }
+
+  int _comparePools(TBillPool a, TBillPool b) {
+    if (_profitFilter != InvestProfitFilter.all) {
+      final profitCompare = switch (_profitFilter) {
+        InvestProfitFilter.highestFirst => b.yieldRate.compareTo(a.yieldRate),
+        InvestProfitFilter.lowestFirst => a.yieldRate.compareTo(b.yieldRate),
+        InvestProfitFilter.all => 0,
+      };
+      if (profitCompare != 0) {
+        return profitCompare;
+      }
+    }
+
+    if (_entryFilter != InvestEntryFilter.all) {
+      final entryCompare = switch (_entryFilter) {
+        InvestEntryFilter.lowestFirst => a.minInvestment.compareTo(
+          b.minInvestment,
+        ),
+        InvestEntryFilter.highestFirst => b.minInvestment.compareTo(
+          a.minInvestment,
+        ),
+        InvestEntryFilter.all => 0,
+      };
+      if (entryCompare != 0) {
+        return entryCompare;
+      }
+    }
+
+    return a.termInDays.compareTo(b.termInDays);
+  }
+
+  List<TBillPool> _filteredPools(List<TBillPool> pools) {
+    final filtered = pools
+        .where(_matchesCategory)
+        .where(_matchesRelease)
+        .toList();
+
+    if (_profitFilter != InvestProfitFilter.all ||
+        _entryFilter != InvestEntryFilter.all) {
+      filtered.sort(_comparePools);
+    }
+
+    return filtered;
+  }
+
+  bool get _hasActiveFilters {
+    return _categoryFilter != null ||
+        _releaseFilter != InvestReleaseFilter.all ||
+        _profitFilter != InvestProfitFilter.all ||
+        _entryFilter != InvestEntryFilter.all;
+  }
+
+  int get _activeFilterCount {
+    var count = 0;
+    if (_categoryFilter != null) count++;
+    if (_releaseFilter != InvestReleaseFilter.all) count++;
+    if (_profitFilter != InvestProfitFilter.all) count++;
+    if (_entryFilter != InvestEntryFilter.all) count++;
+    return count;
+  }
+
+  void _resetFilters() {
+    setState(() {
+      _categoryFilter = null;
+      _releaseFilter = InvestReleaseFilter.all;
+      _profitFilter = InvestProfitFilter.all;
+      _entryFilter = InvestEntryFilter.all;
+    });
+  }
+
+  void _openFilterSheet() {
+    var selectedCategory = _categoryFilter;
+    var selectedRelease = _releaseFilter;
+    var selectedProfit = _profitFilter;
+    var selectedEntry = _entryFilter;
+
+    showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: BirrTheme.background,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
-      builder: (context) {
-        return Padding(
-          padding: EdgeInsets.only(
-            bottom: MediaQuery.of(context).viewInsets.bottom,
-            top: 20,
-            left: 20,
-            right: 20,
-          ),
-          child: Form(
-            key: formKey,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Center(
-                  child: Container(
-                    width: 48,
-                    height: 5,
-                    decoration: BoxDecoration(
-                      color: BirrTheme.outlineVariant,
-                      borderRadius: BorderRadius.circular(3),
-                    ),
+      backgroundColor: Colors.transparent,
+      builder: (sheetContext) {
+        return StatefulBuilder(
+          builder: (context, setSheetState) {
+            return SafeArea(
+              child: Container(
+                decoration: BoxDecoration(
+                  color: BirrTheme.surface,
+                  borderRadius: const BorderRadius.vertical(
+                    top: Radius.circular(24),
                   ),
+                  boxShadow: BirrTheme.softShadow,
                 ),
-                const SizedBox(height: 20),
-                Text(
-                  'Withdraw to Telebirr',
-                  style: BirrTheme.getHeadlineLgMobile(context).copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  'Enter the amount you wish to withdraw to your linked Telebirr wallet (${appState.telebirrNumber ?? "Not Connected"}).',
-                  style: BirrTheme.getBodyMd(context).copyWith(
-                    color: BirrTheme.onSurfaceVariant,
-                  ),
-                ),
-                const SizedBox(height: 20),
-                TextFormField(
-                  controller: controller,
-                  keyboardType: TextInputType.number,
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return 'Please enter withdrawal amount';
-                    }
-                    final amt = double.tryParse(value);
-                    if (amt == null || amt <= 0) {
-                      return 'Please enter a valid amount';
-                    }
-                    if (amt > appState.totalInvested) {
-                      return 'Insufficient balance';
-                    }
-                    return null;
-                  },
-                  decoration: const InputDecoration(
-                    prefixText: 'ETB ',
-                    hintText: '0.00',
-                  ),
-                  style: BirrTheme.getDisplayCurrency(context),
-                ),
-                const SizedBox(height: 24),
-                Row(
-                  children: [
-                    Expanded(
-                      child: OutlinedButton(
-                        onPressed: () => Navigator.pop(context),
-                        style: OutlinedButton.styleFrom(
-                          foregroundColor: BirrTheme.onSurfaceVariant,
-                          side: const BorderSide(color: BirrTheme.outlineVariant),
-                          padding: const EdgeInsets.symmetric(vertical: 16),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
+                padding: const EdgeInsets.fromLTRB(20, 14, 20, 24),
+                child: SingleChildScrollView(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Center(
+                        child: Container(
+                          width: 42,
+                          height: 4,
+                          decoration: BoxDecoration(
+                            color: BirrTheme.outlineVariant,
+                            borderRadius: BorderRadius.circular(999),
                           ),
                         ),
-                        child: const Text('Cancel'),
                       ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: ElevatedButton(
-                        onPressed: () {
-                          if (formKey.currentState!.validate()) {
-                            final amt = double.parse(controller.text);
-                            final success = appState.withdraw(amt);
-                            Navigator.pop(context);
-                            if (success) {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(
-                                  content: Text('Successfully withdrew ETB ${amt.toStringAsFixed(0)} to Telebirr!'),
-                                  backgroundColor: BirrTheme.primaryContainer,
-                                ),
-                              );
-                            }
-                          }
-                        },
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: BirrTheme.primary,
-                          foregroundColor: Colors.white,
-                          padding: const EdgeInsets.symmetric(vertical: 16),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
+                      const SizedBox(height: 16),
+                      Row(
+                        children: [
+                          Text(
+                            'Filters',
+                            style: BirrTheme.getHeadlineMd(
+                              context,
+                            ).copyWith(fontWeight: FontWeight.w800),
                           ),
-                          elevation: 0,
-                        ),
-                        child: const Text('Confirm'),
+                          const Spacer(),
+                          TextButton(
+                            onPressed: () {
+                              setSheetState(() {
+                                selectedCategory = null;
+                                selectedRelease = InvestReleaseFilter.all;
+                                selectedProfit = InvestProfitFilter.all;
+                                selectedEntry = InvestEntryFilter.all;
+                              });
+                            },
+                            child: const Text('Reset'),
+                          ),
+                        ],
                       ),
-                    ),
-                  ],
+                      const SizedBox(height: 8),
+                      Text('Bond type', style: BirrTheme.getLabelBold(context)),
+                      const SizedBox(height: 8),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: [
+                          ChoiceChip(
+                            label: const Text('All'),
+                            selected: selectedCategory == null,
+                            onSelected: (_) {
+                              setSheetState(() => selectedCategory = null);
+                            },
+                          ),
+                          ...InvestBondCategory.values.map(
+                            (category) => ChoiceChip(
+                              label: Text(_categoryLabel(category)),
+                              selected: selectedCategory == category,
+                              onSelected: (_) {
+                                setSheetState(() {
+                                  selectedCategory = category;
+                                });
+                              },
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 20),
+                      Text(
+                        'Release date',
+                        style: BirrTheme.getLabelBold(context),
+                      ),
+                      const SizedBox(height: 8),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: InvestReleaseFilter.values.map((filter) {
+                          return ChoiceChip(
+                            label: Text(_releaseLabel(filter)),
+                            selected: selectedRelease == filter,
+                            onSelected: (_) {
+                              setSheetState(() => selectedRelease = filter);
+                            },
+                          );
+                        }).toList(),
+                      ),
+                      const SizedBox(height: 20),
+                      Text(
+                        'Profit amount',
+                        style: BirrTheme.getLabelBold(context),
+                      ),
+                      const SizedBox(height: 8),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: InvestProfitFilter.values.map((filter) {
+                          return ChoiceChip(
+                            label: Text(_profitLabel(filter)),
+                            selected: selectedProfit == filter,
+                            onSelected: (_) {
+                              setSheetState(() => selectedProfit = filter);
+                            },
+                          );
+                        }).toList(),
+                      ),
+                      const SizedBox(height: 20),
+                      Text(
+                        'Additional filter',
+                        style: BirrTheme.getLabelBold(context),
+                      ),
+                      const SizedBox(height: 8),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: InvestEntryFilter.values.map((filter) {
+                          return ChoiceChip(
+                            label: Text(_entryLabel(filter)),
+                            selected: selectedEntry == filter,
+                            onSelected: (_) {
+                              setSheetState(() => selectedEntry = filter);
+                            },
+                          );
+                        }).toList(),
+                      ),
+                      const SizedBox(height: 24),
+                      SizedBox(
+                        width: double.infinity,
+                        child: ElevatedButton(
+                          onPressed: () {
+                            setState(() {
+                              _categoryFilter = selectedCategory;
+                              _releaseFilter = selectedRelease;
+                              _profitFilter = selectedProfit;
+                              _entryFilter = selectedEntry;
+                            });
+                            Navigator.of(sheetContext).pop();
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: BirrTheme.primary,
+                            foregroundColor: Colors.white,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            padding: const EdgeInsets.symmetric(vertical: 14),
+                          ),
+                          child: const Text('Apply filters'),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-                const SizedBox(height: 24),
-              ],
-            ),
-          ),
+              ),
+            );
+          },
         );
       },
     );
   }
-}
 
-class InvestMarketScreen extends StatelessWidget {
-  const InvestMarketScreen({super.key});
+  Widget _buildActiveFilterChip(String label, VoidCallback onClear) {
+    return Chip(
+      label: Text(label),
+      deleteIcon: const Icon(Icons.close, size: 16),
+      onDeleted: onClear,
+      backgroundColor: BirrTheme.surfaceContainerLow,
+      side: BorderSide(color: BirrTheme.outlineVariant.withOpacity(0.4)),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    final appState = Provider.of<AppState>(context);
+    final appState = context.watch<AppState>();
+    final filteredPools = _filteredPools(appState.pools);
 
     return Scaffold(
       backgroundColor: BirrTheme.background,
@@ -710,10 +766,49 @@ class InvestMarketScreen extends StatelessWidget {
         elevation: 0,
         title: Text(
           'Investment Markets',
-          style: BirrTheme.getHeadlineLg(context).copyWith(
-            fontWeight: FontWeight.bold,
-          ),
+          style: BirrTheme.getHeadlineLg(
+            context,
+          ).copyWith(fontWeight: FontWeight.bold),
         ),
+        actions: [
+          Stack(
+            children: [
+              IconButton(
+                onPressed: _openFilterSheet,
+                icon: const Icon(Icons.filter_alt_outlined),
+                tooltip: 'Filters',
+              ),
+              if (_hasActiveFilters)
+                Positioned(
+                  right: 10,
+                  top: 10,
+                  child: Container(
+                    width: 18,
+                    height: 18,
+                    decoration: const BoxDecoration(
+                      color: BirrTheme.primary,
+                      shape: BoxShape.circle,
+                    ),
+                    alignment: Alignment.center,
+                    child: Text(
+                      '$_activeFilterCount',
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 10,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+          if (_hasActiveFilters)
+            IconButton(
+              onPressed: _resetFilters,
+              icon: const Icon(Icons.clear_all),
+              tooltip: 'Clear filters',
+            ),
+        ],
       ),
       body: SafeArea(
         child: Padding(
@@ -721,128 +816,204 @@ class InvestMarketScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                'Available Treasury Bills',
-                style: BirrTheme.getHeadlineMdMobile(context).copyWith(
-                  color: BirrTheme.onSurfaceVariant,
-                ),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      'Available Investment Bonds',
+                      style: BirrTheme.getHeadlineMdMobile(
+                        context,
+                      ).copyWith(color: BirrTheme.onSurfaceVariant),
+                    ),
+                  ),
+                  Text(
+                    '${filteredPools.length} found',
+                    style: BirrTheme.getLabelBold(
+                      context,
+                    ).copyWith(color: BirrTheme.primary),
+                  ),
+                ],
               ),
+              if (_hasActiveFilters) ...[
+                const SizedBox(height: 12),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    if (_categoryFilter != null)
+                      _buildActiveFilterChip(
+                        _categoryLabel(_categoryFilter!),
+                        () => setState(() => _categoryFilter = null),
+                      ),
+                    if (_releaseFilter != InvestReleaseFilter.all)
+                      _buildActiveFilterChip(
+                        _releaseLabel(_releaseFilter),
+                        () => setState(
+                          () => _releaseFilter = InvestReleaseFilter.all,
+                        ),
+                      ),
+                    if (_profitFilter != InvestProfitFilter.all)
+                      _buildActiveFilterChip(
+                        _profitLabel(_profitFilter),
+                        () => setState(
+                          () => _profitFilter = InvestProfitFilter.all,
+                        ),
+                      ),
+                    if (_entryFilter != InvestEntryFilter.all)
+                      _buildActiveFilterChip(
+                        _entryLabel(_entryFilter),
+                        () => setState(
+                          () => _entryFilter = InvestEntryFilter.all,
+                        ),
+                      ),
+                  ],
+                ),
+              ],
               const SizedBox(height: 16),
               Expanded(
-                child: ListView.builder(
-                  itemCount: appState.pools.length,
-                  itemBuilder: (context, index) {
-                    final pool = appState.pools[index];
-                    return Container(
-                      margin: const EdgeInsets.only(bottom: 16),
-                      padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        color: BirrTheme.surfaceContainerLowest,
-                        borderRadius: BorderRadius.circular(16),
-                        border: Border.all(
-                          color: BirrTheme.outlineVariant.withOpacity(0.4),
+                child: filteredPools.isEmpty
+                    ? Center(
+                        child: Text(
+                          'No bonds match the selected filters.',
+                          style: BirrTheme.getBodyMd(
+                            context,
+                          ).copyWith(color: BirrTheme.onSurfaceVariant),
+                          textAlign: TextAlign.center,
                         ),
-                        boxShadow: BirrTheme.softShadow,
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 8,
-                                  vertical: 2,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: pool.type == 'Fixed Term'
-                                      ? const Color(0xFFFDD8B1).withOpacity(0.4)
-                                      : BirrTheme.surfaceContainerLow,
-                                  borderRadius: BorderRadius.circular(4),
-                                ),
-                                child: Text(
-                                  pool.type.toUpperCase(),
-                                  style: BirrTheme.getLabelBold(context).copyWith(
-                                    fontSize: 9,
-                                    color: pool.type == 'Fixed Term'
-                                        ? BirrTheme.secondary
-                                        : BirrTheme.onSurfaceVariant,
-                                  ),
+                      )
+                    : ListView.builder(
+                        itemCount: filteredPools.length,
+                        itemBuilder: (context, index) {
+                          final pool = filteredPools[index];
+                          final category = _categorizePool(pool);
+                          final isTreasury =
+                              category == InvestBondCategory.treasuryBills;
+
+                          return Container(
+                            margin: const EdgeInsets.only(bottom: 16),
+                            padding: const EdgeInsets.all(16),
+                            decoration: BoxDecoration(
+                              color: BirrTheme.surfaceContainerLowest,
+                              borderRadius: BorderRadius.circular(16),
+                              border: Border.all(
+                                color: BirrTheme.outlineVariant.withOpacity(
+                                  0.4,
                                 ),
                               ),
-                              Text(
-                                '${pool.yieldRate}% Yield p.a.',
-                                style: BirrTheme.getLabelBold(context).copyWith(
-                                  color: BirrTheme.primary,
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 12),
-                          Text(
-                            pool.title,
-                            style: BirrTheme.getHeadlineMd(context).copyWith(
-                              fontWeight: FontWeight.bold,
+                              boxShadow: BirrTheme.softShadow,
                             ),
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            'Backed by the Federal Government of Ethiopia. Term: ${pool.termInDays} Days.',
-                            style: BirrTheme.getBodyMd(context).copyWith(
-                              color: BirrTheme.onSurfaceVariant,
-                            ),
-                          ),
-                          const SizedBox(height: 16),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    'Min Investment',
-                                    style: BirrTheme.getLabelMd(context),
-                                  ),
-                                  Text(
-                                    'ETB ${pool.minInvestment.toStringAsFixed(0)}',
-                                    style: BirrTheme.getLabelBold(context),
-                                  ),
-                                ],
-                              ),
-                              ElevatedButton(
-                                onPressed: () {
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (context) => InvestDetailScreen(pool: pool),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 8,
+                                        vertical: 2,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: isTreasury
+                                            ? const Color(
+                                                0xFFFDD8B1,
+                                              ).withOpacity(0.4)
+                                            : BirrTheme.surfaceContainerLow,
+                                        borderRadius: BorderRadius.circular(4),
+                                      ),
+                                      child: Text(
+                                        _categoryLabel(category).toUpperCase(),
+                                        style: BirrTheme.getLabelBold(context)
+                                            .copyWith(
+                                              fontSize: 9,
+                                              color: isTreasury
+                                                  ? BirrTheme.secondary
+                                                  : BirrTheme.onSurfaceVariant,
+                                            ),
+                                      ),
                                     ),
-                                  );
-                                },
-                                style: ElevatedButton.styleFrom(
-                                  backgroundColor: BirrTheme.primary,
-                                  foregroundColor: Colors.white,
-                                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(10),
-                                  ),
-                                  elevation: 0,
+                                    Text(
+                                      '${pool.yieldRate}% Yield p.a.',
+                                      style: BirrTheme.getLabelBold(
+                                        context,
+                                      ).copyWith(color: BirrTheme.primary),
+                                    ),
+                                  ],
                                 ),
-                                child: Text(
-                                  'Details & Buy',
-                                  style: BirrTheme.getLabelBold(context).copyWith(
-                                    color: Colors.white,
-                                  ),
+                                const SizedBox(height: 12),
+                                Text(
+                                  pool.title,
+                                  style: BirrTheme.getHeadlineMd(
+                                    context,
+                                  ).copyWith(fontWeight: FontWeight.bold),
                                 ),
-                              ),
-                            ],
-                          ),
-                        ],
+                                const SizedBox(height: 4),
+                                Text(
+                                  'Backed by the Federal Government of Ethiopia. Term: ${pool.termInDays} Days.',
+                                  style: BirrTheme.getBodyMd(
+                                    context,
+                                  ).copyWith(color: BirrTheme.onSurfaceVariant),
+                                ),
+                                const SizedBox(height: 16),
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          'Min Investment',
+                                          style: BirrTheme.getLabelMd(context),
+                                        ),
+                                        Text(
+                                          'ETB ${pool.minInvestment.toStringAsFixed(0)}',
+                                          style: BirrTheme.getLabelBold(
+                                            context,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    ElevatedButton(
+                                      onPressed: () {
+                                        Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                            builder: (context) =>
+                                                InvestDetailScreen(pool: pool),
+                                          ),
+                                        );
+                                      },
+                                      style: ElevatedButton.styleFrom(
+                                        backgroundColor: BirrTheme.primary,
+                                        foregroundColor: Colors.white,
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 20,
+                                          vertical: 10,
+                                        ),
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius: BorderRadius.circular(
+                                            10,
+                                          ),
+                                        ),
+                                        elevation: 0,
+                                      ),
+                                      child: Text(
+                                        'Details & Buy',
+                                        style: BirrTheme.getLabelBold(
+                                          context,
+                                        ).copyWith(color: Colors.white),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          );
+                        },
                       ),
-                    );
-                  },
-                  ),
-                ),
               ),
             ],
           ),
@@ -852,12 +1023,279 @@ class InvestMarketScreen extends StatelessWidget {
   }
 }
 
-class ProfileScreen extends StatelessWidget {
+class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
 
   @override
+  State<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends State<ProfileScreen> {
+  final ImagePicker _imagePicker = ImagePicker();
+
+  Future<void> _signOut(BuildContext context) async {
+    await Supabase.instance.client.auth.signOut();
+    if (!context.mounted) return;
+    Navigator.of(context).pushAndRemoveUntil(
+      MaterialPageRoute(builder: (_) => const SplashScreen()),
+      (route) => false,
+    );
+  }
+
+  Future<void> _saveAvatarPreference({
+    required String avatarType,
+    required String avatarValue,
+  }) async {
+    final appState = context.read<AppState>();
+    await appState.updateProfile(
+      userName: appState.userName,
+      fullNameValue: appState.fullName ?? appState.userName,
+      telebirrNumberValue: appState.telebirrNumber,
+      nationalIdValue: appState.nationalId,
+      dateOfBirthValue: appState.dateOfBirth,
+      genderValue: appState.gender,
+      regionValue: appState.region,
+      avatarTypeValue: avatarType,
+      avatarValueValue: avatarValue,
+      email: appState.profile?.email,
+      phoneNumber: appState.profile?.phoneNumber,
+    );
+
+    await appState.refreshFromSupabase();
+    if (mounted) {
+      setState(() {});
+    }
+  }
+
+  Future<void> _pickDeviceAvatar() async {
+    final pickedImage = await _imagePicker.pickImage(
+      source: ImageSource.gallery,
+      imageQuality: 85,
+      maxWidth: 1024,
+    );
+
+    if (pickedImage == null) {
+      return;
+    }
+
+    await _saveAvatarPreference(
+      avatarType: 'device',
+      avatarValue: pickedImage.path,
+    );
+  }
+
+  Future<void> _chooseAvatar() async {
+    if (!mounted) return;
+
+    await showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      backgroundColor: BirrTheme.surface,
+      builder: (sheetContext) {
+        const avatarKeys = [
+          'avatar_1',
+          'avatar_2',
+          'avatar_3',
+          'avatar_4',
+          'avatar_5',
+          'avatar_6',
+        ];
+
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Choose profile photo',
+                  style: BirrTheme.getHeadlineMd(
+                    sheetContext,
+                  ).copyWith(fontWeight: FontWeight.w800),
+                ),
+                const SizedBox(height: 12),
+                ListTile(
+                  leading: const Icon(Icons.photo_library_outlined),
+                  title: const Text('Pick from device'),
+                  onTap: () async {
+                    Navigator.pop(sheetContext);
+                    await _pickDeviceAvatar();
+                  },
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  'Built-in avatars',
+                  style: BirrTheme.getLabelBold(
+                    sheetContext,
+                  ).copyWith(color: BirrTheme.onSurfaceVariant),
+                ),
+                const SizedBox(height: 12),
+                GridView.builder(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: avatarKeys.length,
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 3,
+                    mainAxisSpacing: 12,
+                    crossAxisSpacing: 12,
+                  ),
+                  itemBuilder: (context, index) {
+                    final avatarKey = avatarKeys[index];
+                    return InkWell(
+                      borderRadius: BorderRadius.circular(18),
+                      onTap: () async {
+                        Navigator.pop(sheetContext);
+                        await _saveAvatarPreference(
+                          avatarType: 'builtin',
+                          avatarValue: avatarKey,
+                        );
+                      },
+                      child: Container(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(18),
+                          color: BirrTheme.surfaceContainerLow,
+                          border: Border.all(color: BirrTheme.outlineVariant),
+                        ),
+                        child: Center(
+                          child: _buildBuiltInAvatar(avatarKey, size: 56),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildBuiltInAvatar(String avatarKey, {double size = 72}) {
+    final color = _avatarColorForKey(avatarKey);
+    final icon = _avatarIconForKey(avatarKey);
+
+    return CircleAvatar(
+      radius: size / 2,
+      backgroundColor: color,
+      child: Icon(icon, color: Colors.white, size: size * 0.42),
+    );
+  }
+
+  Color _avatarColorForKey(String avatarKey) {
+    switch (avatarKey) {
+      case 'avatar_1':
+        return const Color(0xFF005440);
+      case 'avatar_2':
+        return const Color(0xFF0E7490);
+      case 'avatar_3':
+        return const Color(0xFF7C4A00);
+      case 'avatar_4':
+        return const Color(0xFF4A5568);
+      case 'avatar_5':
+        return const Color(0xFF8B5CF6);
+      default:
+        return const Color(0xFF0F6E56);
+    }
+  }
+
+  IconData _avatarIconForKey(String avatarKey) {
+    switch (avatarKey) {
+      case 'avatar_1':
+        return Icons.person;
+      case 'avatar_2':
+        return Icons.work_outline;
+      case 'avatar_3':
+        return Icons.account_balance_wallet_outlined;
+      case 'avatar_4':
+        return Icons.verified_user_outlined;
+      case 'avatar_5':
+        return Icons.spa_outlined;
+      default:
+        return Icons.shield_outlined;
+    }
+  }
+
+  Widget _buildProfileAvatar(AppState appState) {
+    final avatarType = appState.avatarType;
+    final avatarValue = appState.avatarValue;
+
+    Widget child;
+    if (avatarType == 'device' &&
+        avatarValue != null &&
+        avatarValue.isNotEmpty &&
+        File(avatarValue).existsSync()) {
+      child = ClipOval(
+        child: Image.file(
+          File(avatarValue),
+          fit: BoxFit.cover,
+          width: 104,
+          height: 104,
+        ),
+      );
+    } else if (avatarType == 'builtin' &&
+        avatarValue != null &&
+        avatarValue.isNotEmpty) {
+      child = _buildBuiltInAvatar(avatarValue, size: 104);
+    } else {
+      final name = (appState.fullName ?? appState.userName).trim();
+      final initials = name.isEmpty
+          ? 'BG'
+          : name
+                .split(RegExp(r'\s+'))
+                .where((part) => part.isNotEmpty)
+                .take(2)
+                .map((part) => part.substring(0, 1).toUpperCase())
+                .join();
+
+      child = CircleAvatar(
+        radius: 52,
+        backgroundColor: BirrTheme.primaryContainer,
+        child: Text(
+          initials,
+          style: BirrTheme.getHeadlineMd(
+            context,
+          ).copyWith(color: Colors.white, fontWeight: FontWeight.w800),
+        ),
+      );
+    }
+
+    return Stack(
+      alignment: Alignment.bottomRight,
+      children: [
+        Container(
+          width: 108,
+          height: 108,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            border: Border.all(color: BirrTheme.primary, width: 2),
+          ),
+          child: child,
+        ),
+        GestureDetector(
+          onTap: _chooseAvatar,
+          child: Container(
+            padding: const EdgeInsets.all(8),
+            decoration: const BoxDecoration(
+              color: BirrTheme.primary,
+              shape: BoxShape.circle,
+            ),
+            child: const Icon(Icons.edit, size: 16, color: Colors.white),
+          ),
+        ),
+      ],
+    );
+  }
+
+  String _formatDate(DateTime? value) {
+    if (value == null) return 'Not provided';
+    return '${value.year.toString().padLeft(4, '0')}-${value.month.toString().padLeft(2, '0')}-${value.day.toString().padLeft(2, '0')}';
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final appState = Provider.of<AppState>(context);
+    final appState = context.watch<AppState>();
 
     return Scaffold(
       backgroundColor: BirrTheme.background,
@@ -867,112 +1305,155 @@ class ProfileScreen extends StatelessWidget {
         elevation: 0,
         title: Text(
           'Profile Settings',
-          style: BirrTheme.getHeadlineLg(context).copyWith(
-            fontWeight: FontWeight.bold,
-          ),
+          style: BirrTheme.getHeadlineLg(
+            context,
+          ).copyWith(fontWeight: FontWeight.bold),
         ),
       ),
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(20.0),
-          child: Column(
-            children: [
-              const SizedBox(height: 16),
-              Center(
-                child: Column(
-                  children: [
-                    Container(
-                      width: 90,
-                      height: 90,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        border: Border.all(color: BirrTheme.primary, width: 2),
-                        image: const DecorationImage(
-                          image: NetworkImage(
-                            'https://lh3.googleusercontent.com/aida-public/AB6AXuCrRmXq_qtBefFzGuF1HQ2qejzQTXURcb58rPpoF-a1RK_e79lwyykK7X4LMtCO41V5EOGwB8-QeXj-vI-wihwX6eHrHOlbolNzOLE_Po4EFnAodFahtvelQAtwmSjncFHP6lHOyznz0wqC6xoCUrb7BuO6_PXy4ZTDTTt-cW7QUJaVT5T9ifT1yT7DX-TAHYJvlh9ZqqJFZi6GMTTPVQo8blcqgBQ2pPAE-lItYzJ5wnYgDLQ1ALbn-xYyMExyZuz_RRGaiCNajQ',
-                          ),
-                          fit: BoxFit.cover,
-                        ),
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.all(20.0),
+            child: Column(
+              children: [
+                const SizedBox(height: 8),
+                Center(
+                  child: Column(
+                    children: [
+                      _buildProfileAvatar(appState),
+                      const SizedBox(height: 16),
+                      Text(
+                        appState.fullName ?? appState.userName,
+                        style: BirrTheme.getHeadlineLg(
+                          context,
+                        ).copyWith(fontWeight: FontWeight.bold),
                       ),
-                    ),
-                    const SizedBox(height: 16),
-                    Text(
-                      appState.userName,
-                      style: BirrTheme.getHeadlineLg(context).copyWith(
-                        fontWeight: FontWeight.bold,
+                      const SizedBox(height: 4),
+                      Text(
+                        appState.isTelebirrConnected
+                            ? 'Telebirr Connected'
+                            : 'Telebirr not linked',
+                        style: BirrTheme.getLabelMd(context),
                       ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      'Individual Investor',
-                      style: BirrTheme.getLabelMd(context),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 32),
-              
-              // Profile Details
-              Container(
-                decoration: BoxDecoration(
-                  color: BirrTheme.surfaceContainerLowest,
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: BirrTheme.outlineVariant.withOpacity(0.4)),
-                ),
-                child: Column(
-                  children: [
-                    _buildProfileItem(
-                      context,
-                      icon: Icons.phone_android,
-                      title: 'Connected Telebirr',
-                      value: appState.telebirrNumber ?? 'Not Linked',
-                    ),
-                    const Divider(height: 1, indent: 56),
-                    _buildProfileItem(
-                      context,
-                      icon: Icons.verified_user_outlined,
-                      title: 'Verification Status',
-                      value: 'KYC Verified (Tier 2)',
-                      valueColor: BirrTheme.primary,
-                    ),
-                    const Divider(height: 1, indent: 56),
-                    _buildProfileItem(
-                      context,
-                      icon: Icons.account_balance_outlined,
-                      title: 'TIN Number',
-                      value: '1023485790',
-                    ),
-                  ],
-                ),
-              ),
-              const Spacer(),
-              
-              // Logout/Reset Option
-              SizedBox(
-                width: double.infinity,
-                height: 54,
-                child: OutlinedButton(
-                  onPressed: () {
-                    // Navigate back to Splash Screen
-                    Navigator.pushNamedAndRemoveUntil(context, '/', (route) => false);
-                  },
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: BirrTheme.error,
-                    side: const BorderSide(color: BirrTheme.error),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                  child: Text(
-                    'Logout / Reset App',
-                    style: BirrTheme.getLabelBold(context).copyWith(
-                      color: BirrTheme.error,
-                    ),
+                    ],
                   ),
                 ),
-              ),
-              const SizedBox(height: 12),
-            ],
+                const SizedBox(height: 24),
+                Container(
+                  decoration: BoxDecoration(
+                    color: BirrTheme.surfaceContainerLowest,
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(
+                      color: BirrTheme.outlineVariant.withOpacity(0.4),
+                    ),
+                  ),
+                  child: Column(
+                    children: [
+                      _buildProfileItem(
+                        context,
+                        icon: Icons.phone_android,
+                        title: 'Telebirr Status',
+                        value: appState.isTelebirrConnected
+                            ? 'Connected'
+                            : 'Not linked',
+                        valueColor: appState.isTelebirrConnected
+                            ? BirrTheme.primary
+                            : BirrTheme.error,
+                      ),
+                      const Divider(height: 1, indent: 56),
+                      _buildProfileItem(
+                        context,
+                        icon: Icons.verified_user_outlined,
+                        title: 'KYC Status',
+                        value: appState.hasKycProfile
+                            ? 'Verified'
+                            : 'Pending profile completion',
+                        valueColor: appState.hasKycProfile
+                            ? BirrTheme.primary
+                            : BirrTheme.secondary,
+                      ),
+                      const Divider(height: 1, indent: 56),
+                      _buildProfileItem(
+                        context,
+                        icon: Icons.badge_outlined,
+                        title: 'Full Name',
+                        value: appState.fullName ?? appState.userName,
+                      ),
+                      const Divider(height: 1, indent: 56),
+                      _buildProfileItem(
+                        context,
+                        icon: Icons.credit_card_outlined,
+                        title: 'National ID',
+                        value: appState.nationalId ?? 'Not provided',
+                      ),
+                      const Divider(height: 1, indent: 56),
+                      _buildProfileItem(
+                        context,
+                        icon: Icons.cake_outlined,
+                        title: 'Date of Birth',
+                        value: _formatDate(appState.dateOfBirth),
+                      ),
+                      const Divider(height: 1, indent: 56),
+                      _buildProfileItem(
+                        context,
+                        icon: Icons.location_on_outlined,
+                        title: 'Region',
+                        value: appState.region ?? 'Not provided',
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 20),
+                Container(
+                  decoration: BoxDecoration(
+                    color: BirrTheme.surfaceContainerLowest,
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(
+                      color: BirrTheme.outlineVariant.withOpacity(0.4),
+                    ),
+                  ),
+                  child: Column(
+                    children: [
+                      _buildProfileItem(
+                        context,
+                        icon: Icons.mail_outline,
+                        title: 'Email',
+                        value: appState.profile?.email ?? 'Not provided',
+                      ),
+                      const Divider(height: 1, indent: 56),
+                      _buildProfileItem(
+                        context,
+                        icon: Icons.phone_iphone,
+                        title: 'Phone Number',
+                        value: appState.profile?.phoneNumber ?? 'Not provided',
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 28),
+                SizedBox(
+                  width: double.infinity,
+                  height: 54,
+                  child: OutlinedButton(
+                    onPressed: () => _signOut(context),
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: BirrTheme.error,
+                      side: const BorderSide(color: BirrTheme.error),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    child: Text(
+                      'Logout / Reset App',
+                      style: BirrTheme.getLabelBold(
+                        context,
+                      ).copyWith(color: BirrTheme.error),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 12),
+              ],
+            ),
           ),
         ),
       ),
@@ -996,10 +1477,7 @@ class ProfileScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  title,
-                  style: BirrTheme.getLabelMd(context),
-                ),
+                Text(title, style: BirrTheme.getLabelMd(context)),
                 const SizedBox(height: 2),
                 Text(
                   value,
