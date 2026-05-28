@@ -27,9 +27,9 @@ class PortfolioScreen extends StatelessWidget {
         elevation: 0,
         title: Text(
           'My Portfolio',
-          style: BirrTheme.getHeadlineLg(context).copyWith(
-            fontWeight: FontWeight.bold,
-          ),
+          style: BirrTheme.getHeadlineLg(
+            context,
+          ).copyWith(fontWeight: FontWeight.bold),
         ),
       ),
       body: SafeArea(
@@ -58,7 +58,7 @@ class PortfolioScreen extends StatelessWidget {
                           color: BirrTheme.surfaceContainerLowest,
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(
-                            color: BirrTheme.outlineVariant.withOpacity(0.4),
+                            color: BirrTheme.outlineVariant.withAlpha((0.4 * 255).round()),
                           ),
                           boxShadow: BirrTheme.softShadow,
                         ),
@@ -70,7 +70,7 @@ class PortfolioScreen extends StatelessWidget {
                               child: Icon(
                                 Icons.account_balance,
                                 size: 56,
-                                color: BirrTheme.primary.withOpacity(0.06),
+                                color: BirrTheme.primary.withAlpha((0.06 * 255).round()),
                               ),
                             ),
                             Column(
@@ -79,30 +79,36 @@ class PortfolioScreen extends StatelessWidget {
                               children: [
                                 Text(
                                   'TOTAL INVESTED',
-                                  style: BirrTheme.getLabelBold(context).copyWith(
-                                    color: BirrTheme.onSurfaceVariant,
-                                    fontSize: 10,
-                                    letterSpacing: 0.8,
-                                  ),
+                                  style: BirrTheme.getLabelBold(context)
+                                      .copyWith(
+                                        color: BirrTheme.onSurfaceVariant,
+                                        fontSize: 10,
+                                        letterSpacing: 0.8,
+                                      ),
                                 ),
                                 const SizedBox(height: 4),
                                 Row(
-                                  crossAxisAlignment: CrossAxisAlignment.baseline,
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.baseline,
                                   textBaseline: TextBaseline.alphabetic,
                                   children: [
                                     Text(
                                       appState.totalInvested.toStringAsFixed(0),
-                                      style: BirrTheme.getDisplayCurrency(context).copyWith(
-                                        color: BirrTheme.primary,
-                                        fontSize: 28,
-                                      ),
+                                      style:
+                                          BirrTheme.getDisplayCurrency(
+                                            context,
+                                          ).copyWith(
+                                            color: BirrTheme.primary,
+                                            fontSize: 28,
+                                          ),
                                     ),
                                     const SizedBox(width: 4),
                                     Text(
                                       'ETB',
-                                      style: BirrTheme.getLabelBold(context).copyWith(
-                                        color: BirrTheme.primaryContainer,
-                                      ),
+                                      style: BirrTheme.getLabelBold(context)
+                                          .copyWith(
+                                            color: BirrTheme.primaryContainer,
+                                          ),
                                     ),
                                   ],
                                 ),
@@ -125,7 +131,7 @@ class PortfolioScreen extends StatelessWidget {
                           color: BirrTheme.surfaceContainerLowest,
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(
-                            color: BirrTheme.outlineVariant.withOpacity(0.4),
+                            color: BirrTheme.outlineVariant.withAlpha((0.4 * 255).round()),
                           ),
                           boxShadow: BirrTheme.softShadow,
                         ),
@@ -135,9 +141,9 @@ class PortfolioScreen extends StatelessWidget {
                           children: [
                             Text(
                               'Total Earned',
-                              style: BirrTheme.getLabelBold(context).copyWith(
-                                color: BirrTheme.onSurfaceVariant,
-                              ),
+                              style: BirrTheme.getLabelBold(
+                                context,
+                              ).copyWith(color: BirrTheme.onSurfaceVariant),
                             ),
                             Row(
                               crossAxisAlignment: CrossAxisAlignment.baseline,
@@ -145,18 +151,20 @@ class PortfolioScreen extends StatelessWidget {
                               children: [
                                 Text(
                                   totalEarned.toStringAsFixed(0),
-                                  style: BirrTheme.getHeadlineMd(context).copyWith(
-                                    color: BirrTheme.secondary,
-                                    fontWeight: FontWeight.bold,
-                                  ),
+                                  style: BirrTheme.getHeadlineMd(context)
+                                      .copyWith(
+                                        color: BirrTheme.secondary,
+                                        fontWeight: FontWeight.bold,
+                                      ),
                                 ),
                                 const SizedBox(width: 2),
                                 Text(
                                   'ETB',
-                                  style: BirrTheme.getLabelBold(context).copyWith(
-                                    color: BirrTheme.secondary,
-                                    fontSize: 9,
-                                  ),
+                                  style: BirrTheme.getLabelBold(context)
+                                      .copyWith(
+                                        color: BirrTheme.secondary,
+                                        fontSize: 9,
+                                      ),
                                 ),
                               ],
                             ),
@@ -170,10 +178,11 @@ class PortfolioScreen extends StatelessWidget {
                                 const SizedBox(width: 4),
                                 Text(
                                   '+6.2%',
-                                  style: BirrTheme.getLabelBold(context).copyWith(
-                                    color: BirrTheme.primary,
-                                    fontSize: 10,
-                                  ),
+                                  style: BirrTheme.getLabelBold(context)
+                                      .copyWith(
+                                        color: BirrTheme.primary,
+                                        fontSize: 10,
+                                      ),
                                 ),
                               ],
                             ),
@@ -190,7 +199,7 @@ class PortfolioScreen extends StatelessWidget {
                           color: BirrTheme.surfaceContainerLowest,
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(
-                            color: BirrTheme.outlineVariant.withOpacity(0.4),
+                            color: BirrTheme.outlineVariant.withAlpha((0.4 * 255).round()),
                           ),
                           boxShadow: BirrTheme.softShadow,
                         ),
@@ -200,16 +209,18 @@ class PortfolioScreen extends StatelessWidget {
                           children: [
                             Text(
                               'Portfolio Health',
-                              style: BirrTheme.getLabelBold(context).copyWith(
-                                color: BirrTheme.onSurfaceVariant,
-                              ),
+                              style: BirrTheme.getLabelBold(
+                                context,
+                              ).copyWith(color: BirrTheme.onSurfaceVariant),
                             ),
                             ClipRRect(
                               borderRadius: BorderRadius.circular(4),
                               child: const LinearProgressIndicator(
                                 value: 0.85,
                                 backgroundColor: BirrTheme.surfaceContainer,
-                                valueColor: AlwaysStoppedAnimation<Color>(BirrTheme.primary),
+                                valueColor: AlwaysStoppedAnimation<Color>(
+                                  BirrTheme.primary,
+                                ),
                                 minHeight: 5,
                               ),
                             ),
@@ -259,16 +270,16 @@ class PortfolioScreen extends StatelessWidget {
                     child: Center(
                       child: Text(
                         'No active holdings. Go to Invest tab to make your first investment!',
-                        style: BirrTheme.getBodyMd(context).copyWith(
-                          color: BirrTheme.onSurfaceVariant,
-                        ),
+                        style: BirrTheme.getBodyMd(
+                          context,
+                        ).copyWith(color: BirrTheme.onSurfaceVariant),
                         textAlign: TextAlign.center,
                       ),
                     ),
                   )
                 else
-                  ...appState.holdings.map((holding) {
-                    return Container(
+                  for (final holding in appState.holdings)
+                    Container(
                       margin: const EdgeInsets.only(bottom: 12),
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
@@ -290,9 +301,9 @@ class PortfolioScreen extends StatelessWidget {
                                 children: [
                                   Text(
                                     holding.title,
-                                    style: BirrTheme.getHeadlineMdMobile(context).copyWith(
-                                      fontWeight: FontWeight.bold,
-                                    ),
+                                    style: BirrTheme.getHeadlineMdMobile(
+                                      context,
+                                    ).copyWith(fontWeight: FontWeight.bold),
                                   ),
                                   const SizedBox(height: 4),
                                   Row(
@@ -303,15 +314,18 @@ class PortfolioScreen extends StatelessWidget {
                                           vertical: 1.5,
                                         ),
                                         decoration: BoxDecoration(
-                                          color: BirrTheme.primary.withOpacity(0.1),
-                                          borderRadius: BorderRadius.circular(10),
+                                          color: BirrTheme.primary.withAlpha((0.1 * 255).round()),
+                                          borderRadius: BorderRadius.circular(
+                                            10,
+                                          ),
                                         ),
                                         child: Text(
                                           'Active',
-                                          style: BirrTheme.getLabelBold(context).copyWith(
-                                            color: BirrTheme.primary,
-                                            fontSize: 9,
-                                          ),
+                                          style: BirrTheme.getLabelBold(context)
+                                              .copyWith(
+                                                color: BirrTheme.primary,
+                                                fontSize: 9,
+                                              ),
                                         ),
                                       ),
                                       const SizedBox(width: 8),
@@ -333,7 +347,7 @@ class PortfolioScreen extends StatelessWidget {
                           const SizedBox(height: 12),
                           Container(
                             height: 1,
-                            color: BirrTheme.outlineVariant.withOpacity(0.3),
+                            color: BirrTheme.outlineVariant.withAlpha((0.3 * 255).round()),
                           ),
                           const SizedBox(height: 12),
                           Row(
@@ -344,17 +358,18 @@ class PortfolioScreen extends StatelessWidget {
                                 children: [
                                   Text(
                                     'PRINCIPAL',
-                                    style: BirrTheme.getLabelMd(context).copyWith(
-                                      fontSize: 9,
-                                      fontWeight: FontWeight.bold,
-                                    ),
+                                    style: BirrTheme.getLabelMd(context)
+                                        .copyWith(
+                                          fontSize: 9,
+                                          fontWeight: FontWeight.bold,
+                                        ),
                                   ),
                                   const SizedBox(height: 2),
                                   Text(
                                     '${holding.investedAmount.toStringAsFixed(0)} ETB',
-                                    style: BirrTheme.getHeadlineMdMobile(context).copyWith(
-                                      fontWeight: FontWeight.bold,
-                                    ),
+                                    style: BirrTheme.getHeadlineMdMobile(
+                                      context,
+                                    ).copyWith(fontWeight: FontWeight.bold),
                                   ),
                                 ],
                               ),
@@ -376,7 +391,8 @@ class PortfolioScreen extends StatelessWidget {
                                   Navigator.push(
                                     context,
                                     MaterialPageRoute(
-                                      builder: (context) => InvestDetailScreen(pool: pool),
+                                      builder: (context) =>
+                                          InvestDetailScreen(pool: pool),
                                     ),
                                   );
                                 },
@@ -394,9 +410,8 @@ class PortfolioScreen extends StatelessWidget {
                             ],
                           ),
                         ],
-                      );
-                    }).toList(),
-
+                      ),
+                    ),
                 const SizedBox(height: 20),
                 Text(
                   'ARCHIVED',
@@ -411,10 +426,10 @@ class PortfolioScreen extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: BirrTheme.surfaceContainerLow.withOpacity(0.6),
+                    color: BirrTheme.surfaceContainerLow.withAlpha((0.6 * 255).round()),
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(
-                      color: BirrTheme.outlineVariant.withOpacity(0.4),
+                      color: BirrTheme.outlineVariant.withAlpha((0.4 * 255).round()),
                     ),
                   ),
                   child: Column(
@@ -428,10 +443,11 @@ class PortfolioScreen extends StatelessWidget {
                             children: [
                               Text(
                                 '91-Day Treasury Bill',
-                                style: BirrTheme.getHeadlineMdMobile(context).copyWith(
-                                  fontWeight: FontWeight.bold,
-                                  color: BirrTheme.onSurfaceVariant,
-                                ),
+                                style: BirrTheme.getHeadlineMdMobile(context)
+                                    .copyWith(
+                                      fontWeight: FontWeight.bold,
+                                      color: BirrTheme.onSurfaceVariant,
+                                    ),
                               ),
                               const SizedBox(height: 4),
                               Row(
@@ -442,15 +458,17 @@ class PortfolioScreen extends StatelessWidget {
                                       vertical: 1.5,
                                     ),
                                     decoration: BoxDecoration(
-                                      color: BirrTheme.outlineVariant.withOpacity(0.5),
+                                      color: BirrTheme.outlineVariant
+                                          .withAlpha((0.5 * 255).round()),
                                       borderRadius: BorderRadius.circular(10),
                                     ),
                                     child: Text(
                                       'Matured',
-                                      style: BirrTheme.getLabelBold(context).copyWith(
-                                        color: BirrTheme.onSurfaceVariant,
-                                        fontSize: 9,
-                                      ),
+                                      style: BirrTheme.getLabelBold(context)
+                                          .copyWith(
+                                            color: BirrTheme.onSurfaceVariant,
+                                            fontSize: 9,
+                                          ),
                                     ),
                                   ),
                                   const SizedBox(width: 8),
@@ -472,7 +490,7 @@ class PortfolioScreen extends StatelessWidget {
                       const SizedBox(height: 12),
                       Container(
                         height: 1,
-                        color: BirrTheme.outlineVariant.withOpacity(0.3),
+                        color: BirrTheme.outlineVariant.withAlpha((0.3 * 255).round()),
                       ),
                       const SizedBox(height: 12),
                       Row(
@@ -491,18 +509,19 @@ class PortfolioScreen extends StatelessWidget {
                               const SizedBox(height: 2),
                               Text(
                                 '4,000 ETB',
-                                style: BirrTheme.getHeadlineMdMobile(context).copyWith(
-                                  fontWeight: FontWeight.bold,
-                                  color: BirrTheme.onSurfaceVariant,
-                                ),
+                                style: BirrTheme.getHeadlineMdMobile(context)
+                                    .copyWith(
+                                      fontWeight: FontWeight.bold,
+                                      color: BirrTheme.onSurfaceVariant,
+                                    ),
                               ),
                             ],
                           ),
                           Text(
                             'Mar 12, 2026',
-                            style: BirrTheme.getLabelMd(context).copyWith(
-                              fontStyle: FontStyle.italic,
-                            ),
+                            style: BirrTheme.getLabelMd(
+                              context,
+                            ).copyWith(fontStyle: FontStyle.italic),
                           ),
                         ],
                       ),
@@ -519,7 +538,8 @@ class PortfolioScreen extends StatelessWidget {
                     border: Border.all(
                       color: BirrTheme.outlineVariant,
                       width: 2.0,
-                      style: BorderStyle.none, // Can represent dashed with border container in custom painter, but simple thin outline looks premium
+                      style: BorderStyle
+                          .none, // Can represent dashed with border container in custom painter, but simple thin outline looks premium
                     ),
                     color: BirrTheme.surfaceContainerLowest,
                     borderRadius: BorderRadius.circular(16),
@@ -534,17 +554,20 @@ class PortfolioScreen extends StatelessWidget {
                       const SizedBox(height: 10),
                       Text(
                         'Looking to expand your earnings?',
-                        style: BirrTheme.getBodyMd(context).copyWith(
-                          color: BirrTheme.onSurfaceVariant,
-                        ),
+                        style: BirrTheme.getBodyMd(
+                          context,
+                        ).copyWith(color: BirrTheme.onSurfaceVariant),
                       ),
                       const SizedBox(height: 12),
                       TextButton(
                         onPressed: () {
                           // Switch to InvestMarketScreen index (1)
-                          final shellState = context.findAncestorStateOfType<AppNavigationShellState>();
+                          final shellState = context
+                              .findAncestorStateOfType<
+                                AppNavigationShellState
+                              >();
                           if (shellState != null) {
-                            shellState._onItemTapped(1);
+                            shellState.onItemTapped(1);
                           }
                         },
                         child: Text(

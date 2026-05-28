@@ -48,9 +48,15 @@ class _KycProfileSetupScreenState extends State<KycProfileSetupScreen> {
       });
 
       // Update name in global state
-      Provider.of<AppState>(context, listen: false).userName = _nameController
-          .text
-          .trim();
+      final appState = Provider.of<AppState>(context, listen: false);
+      appState.userName = _nameController.text.trim();
+      // Save optional fields
+      appState.email = _emailController.text.trim().isEmpty
+          ? null
+          : _emailController.text.trim();
+      appState.tinNumber = _tinController.text.trim().isEmpty
+          ? null
+          : _tinController.text.trim();
 
       // Simulate network save
       Future.delayed(const Duration(milliseconds: 1200), () {
@@ -189,6 +195,17 @@ class _KycProfileSetupScreenState extends State<KycProfileSetupScreen> {
                         TextFormField(
                           controller: _tinController,
                           keyboardType: TextInputType.number,
+                          validator: (value) {
+                            if (value == null || value.isEmpty) return null;
+                            final digitsOnly = value.trim();
+                            final isDigits = RegExp(
+                              r"^\d+$",
+                            ).hasMatch(digitsOnly);
+                            if (!isDigits || digitsOnly.length != 10) {
+                              return 'TIN must be a 10-digit number';
+                            }
+                            return null;
+                          },
                           style: BirrTheme.getBodyLg(
                             context,
                           ).copyWith(fontWeight: FontWeight.w600),
@@ -213,7 +230,7 @@ class _KycProfileSetupScreenState extends State<KycProfileSetupScreen> {
                               },
                             ),
                             Expanded(
-                              child: GestureDetector(
+                              child: InkWell(
                                 onTap: () => setState(
                                   () => _confirmAccurate = !_confirmAccurate,
                                 ),
@@ -249,7 +266,7 @@ class _KycProfileSetupScreenState extends State<KycProfileSetupScreen> {
                               },
                             ),
                             Expanded(
-                              child: GestureDetector(
+                              child: InkWell(
                                 onTap: () =>
                                     setState(() => _agreeTerms = !_agreeTerms),
                                 child: Padding(

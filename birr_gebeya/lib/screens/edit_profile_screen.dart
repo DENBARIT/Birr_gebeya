@@ -28,7 +28,6 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   late final TextEditingController _tinCtrl;
 
   bool _isSaving = false;
-  bool _nameChanged = false;
 
   @override
   void initState() {
@@ -37,7 +36,6 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     _nameCtrl = TextEditingController(text: appState.userName);
     _emailCtrl = TextEditingController(text: appState.email ?? '');
     _tinCtrl = TextEditingController(text: appState.tinNumber ?? '');
-    _nameCtrl.addListener(() => setState(() => _nameChanged = true));
   }
 
   @override
@@ -137,9 +135,13 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                       height: 88,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: BirrTheme.primary.withOpacity(0.12),
+                        color: BirrTheme.primary.withAlpha(
+                          (0.12 * 255).round(),
+                        ),
                         border: Border.all(
-                          color: BirrTheme.primary.withOpacity(0.3),
+                          color: BirrTheme.primary.withAlpha(
+                            (0.3 * 255).round(),
+                          ),
                           width: 2,
                         ),
                       ),
@@ -256,7 +258,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               _SectionHeader(title: 'Linked Accounts'),
               const SizedBox(height: 16),
               Consumer<AppState>(
-                builder: (_, appState, __) => _LinkedAccountTile(
+                builder: (context, appState, child) => _LinkedAccountTile(
                   icon: Icons.phone_android_outlined,
                   title: 'Telebirr',
                   subtitle: appState.telebirrNumber ?? 'Not linked',
@@ -444,9 +446,11 @@ class _InfoBanner extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: BirrTheme.primary.withOpacity(0.07),
+        color: BirrTheme.primary.withAlpha((0.07 * 255).round()),
         borderRadius: BorderRadius.circular(BirrTheme.radiusMedium),
-        border: Border.all(color: BirrTheme.primary.withOpacity(0.2)),
+        border: Border.all(
+          color: BirrTheme.primary.withAlpha((0.2 * 255).round()),
+        ),
       ),
       child: Row(
         children: [
@@ -483,7 +487,9 @@ class _LinkedAccountTile extends StatelessWidget {
       decoration: BoxDecoration(
         color: BirrTheme.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(BirrTheme.radiusMedium),
-        border: Border.all(color: BirrTheme.outlineVariant.withOpacity(0.5)),
+        border: Border.all(
+          color: BirrTheme.outlineVariant.withAlpha((0.5 * 255).round()),
+        ),
         boxShadow: BirrTheme.softShadow,
       ),
       child: Row(
@@ -509,7 +515,7 @@ class _LinkedAccountTile extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
             decoration: BoxDecoration(
-              color: color.withOpacity(0.1),
+              color: color.withAlpha((0.1 * 255).round()),
               borderRadius: BorderRadius.circular(6),
             ),
             child: Text(

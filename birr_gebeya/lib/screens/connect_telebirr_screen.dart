@@ -16,7 +16,7 @@ class ConnectTelebirrScreen extends StatefulWidget {
 class _ConnectTelebirrScreenState extends State<ConnectTelebirrScreen> {
   final TextEditingController _telebirrController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
-  
+
   bool _isLoading = false;
   bool _isSuccess = false;
 
@@ -61,9 +61,7 @@ class _ConnectTelebirrScreenState extends State<ConnectTelebirrScreen> {
 
     Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (context) => const KycProfileSetupScreen(),
-      ),
+      MaterialPageRoute(builder: (context) => const KycProfileSetupScreen()),
     );
   }
 
@@ -80,16 +78,18 @@ class _ConnectTelebirrScreenState extends State<ConnectTelebirrScreen> {
         ),
         title: Text(
           'Wallet Connection',
-          style: BirrTheme.getHeadlineLgMobile(context).copyWith(
-            color: BirrTheme.primary,
-            fontWeight: FontWeight.w800,
-          ),
+          style: BirrTheme.getHeadlineLgMobile(
+            context,
+          ).copyWith(color: BirrTheme.primary, fontWeight: FontWeight.w800),
         ),
       ),
       body: SafeArea(
         child: SingleChildScrollView(
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 16.0),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 20.0,
+              vertical: 16.0,
+            ),
             child: SizedBox(
               height: MediaQuery.of(context).size.height - 120,
               child: _isSuccess ? _buildSuccessState() : _buildFormState(),
@@ -112,24 +112,24 @@ class _ConnectTelebirrScreenState extends State<ConnectTelebirrScreen> {
               children: [
                 Text(
                   'Connect your Telebirr wallet',
-                  style: BirrTheme.getHeadlineMd(context).copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: BirrTheme.getHeadlineMd(
+                    context,
+                  ).copyWith(fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 8.0),
                 Text(
                   'Link your mobile wallet to start investing in government securities.',
                   textAlign: TextAlign.center,
-                  style: BirrTheme.getBodyMd(context).copyWith(
-                    color: BirrTheme.onSurfaceVariant,
-                  ),
+                  style: BirrTheme.getBodyMd(
+                    context,
+                  ).copyWith(color: BirrTheme.onSurfaceVariant),
                 ),
               ],
             ),
           ),
-          
+
           const SizedBox(height: 24.0),
-          
+
           // Asymmetric Bento-style visual panel
           Container(
             width: double.infinity,
@@ -150,8 +150,8 @@ class _ConnectTelebirrScreenState extends State<ConnectTelebirrScreen> {
                       decoration: BoxDecoration(
                         gradient: LinearGradient(
                           colors: [
-                            BirrTheme.primaryContainer.withOpacity(0.2),
-                            BirrTheme.secondaryContainer.withOpacity(0.1),
+                            BirrTheme.primaryContainer.withAlpha((0.2 * 255).round()),
+                            BirrTheme.secondaryContainer.withAlpha((0.1 * 255).round()),
                           ],
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight,
@@ -192,15 +192,15 @@ class _ConnectTelebirrScreenState extends State<ConnectTelebirrScreen> {
               ],
             ),
           ),
-          
+
           const SizedBox(height: 28.0),
-          
+
           // Phone Input
           Text(
             'Your Telebirr Phone Number',
-            style: BirrTheme.getLabelBold(context).copyWith(
-              color: BirrTheme.onSurfaceVariant,
-            ),
+            style: BirrTheme.getLabelBold(
+              context,
+            ).copyWith(color: BirrTheme.onSurfaceVariant),
           ),
           const SizedBox(height: 8.0),
           Row(
@@ -225,7 +225,7 @@ class _ConnectTelebirrScreenState extends State<ConnectTelebirrScreen> {
                 ),
               ),
               const SizedBox(width: 8.0),
-              
+
               // Input
               Expanded(
                 child: TextFormField(
@@ -241,9 +241,9 @@ class _ConnectTelebirrScreenState extends State<ConnectTelebirrScreen> {
                     }
                     return null;
                   },
-                  style: BirrTheme.getBodyLg(context).copyWith(
-                    fontWeight: FontWeight.w600,
-                  ),
+                  style: BirrTheme.getBodyLg(
+                    context,
+                  ).copyWith(fontWeight: FontWeight.w600),
                   decoration: const InputDecoration(
                     hintText: '9XX XXX XXX',
                     counterText: '',
@@ -252,29 +252,25 @@ class _ConnectTelebirrScreenState extends State<ConnectTelebirrScreen> {
               ),
             ],
           ),
-          
+
           const SizedBox(height: 12.0),
-          
+
           // Advisory Info
           Row(
             children: [
-              const Icon(
-                Icons.info,
-                size: 16,
-                color: BirrTheme.primary,
-              ),
+              const Icon(Icons.info, size: 16, color: BirrTheme.primary),
               const SizedBox(width: 6.0),
               Text(
                 'Your investments will be funded from this wallet',
-                style: BirrTheme.getLabelMd(context).copyWith(
-                  color: BirrTheme.onSurfaceVariant,
-                ),
+                style: BirrTheme.getLabelMd(
+                  context,
+                ).copyWith(color: BirrTheme.onSurfaceVariant),
               ),
             ],
           ),
-          
+
           const Spacer(),
-          
+
           // Connect Button
           SizedBox(
             width: double.infinity,
@@ -309,19 +305,20 @@ class _ConnectTelebirrScreenState extends State<ConnectTelebirrScreen> {
           ),
           const SizedBox(height: 16.0),
         ],
-      );
+      ),
+    );
   }
 
   Widget _buildSuccessState() {
-    }
     final rawNum = _telebirrController.text.trim();
-    final obfuscatedNum = '+251 ${rawNum.substring(0, 1)}XX XXX ${rawNum.substring(rawNum.length - 3)}';
+    final obfuscatedNum =
+        '+251 ${rawNum.substring(0, 1)}XX XXX ${rawNum.substring(rawNum.length - 3)}';
 
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         const Spacer(),
-        
+
         // Dynamic green checkmark circle with radial background pulse
         Center(
           child: Stack(
@@ -333,7 +330,7 @@ class _ConnectTelebirrScreenState extends State<ConnectTelebirrScreen> {
                 height: 130,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: BirrTheme.primary.withOpacity(0.08),
+                  color: BirrTheme.primary.withAlpha((0.08 * 255).round()),
                 ),
               ),
               Container(
@@ -341,7 +338,7 @@ class _ConnectTelebirrScreenState extends State<ConnectTelebirrScreen> {
                 height: 96,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: BirrTheme.primary.withOpacity(0.15),
+                  color: BirrTheme.primary.withAlpha((0.15 * 255).round()),
                 ),
                 child: const Icon(
                   Icons.check_circle,
@@ -352,19 +349,18 @@ class _ConnectTelebirrScreenState extends State<ConnectTelebirrScreen> {
             ],
           ),
         ),
-        
+
         const SizedBox(height: 32.0),
-        
+
         // Headers
         Text(
           'Wallet connected',
-          style: BirrTheme.getHeadlineLg(context).copyWith(
-            color: BirrTheme.primary,
-            fontWeight: FontWeight.w700,
-          ),
+          style: BirrTheme.getHeadlineLg(
+            context,
+          ).copyWith(color: BirrTheme.primary, fontWeight: FontWeight.w700),
         ),
         const SizedBox(height: 12.0),
-        
+
         // Connected number pill
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
@@ -380,23 +376,22 @@ class _ConnectTelebirrScreenState extends State<ConnectTelebirrScreen> {
             ),
           ),
         ),
-        
+
         const SizedBox(height: 24.0),
-        
+
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16.0),
           child: Text(
             "You're all set! You can now use your Telebirr balance to invest in high-yield money market pools.",
             textAlign: TextAlign.center,
-            style: BirrTheme.getBodyMd(context).copyWith(
-              color: BirrTheme.onSurfaceVariant,
-              height: 1.4,
-            ),
+            style: BirrTheme.getBodyMd(
+              context,
+            ).copyWith(color: BirrTheme.onSurfaceVariant, height: 1.4),
           ),
         ),
-        
+
         const Spacer(),
-        
+
         // Action to KYC Setup
         SizedBox(
           width: double.infinity,
@@ -413,10 +408,9 @@ class _ConnectTelebirrScreenState extends State<ConnectTelebirrScreen> {
             ),
             child: Text(
               'Explore Investments',
-              style: BirrTheme.getHeadlineMdMobile(context).copyWith(
-                color: Colors.white,
-                fontWeight: FontWeight.bold,
-              ),
+              style: BirrTheme.getHeadlineMdMobile(
+                context,
+              ).copyWith(color: Colors.white, fontWeight: FontWeight.bold),
             ),
           ),
         ),

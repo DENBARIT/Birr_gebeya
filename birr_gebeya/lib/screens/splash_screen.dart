@@ -24,21 +24,24 @@ class SplashScreen extends StatelessWidget {
                     center: Alignment.topCenter,
                     radius: 0.8,
                     colors: [
-                      const Color(0xFFA0F3D4).withOpacity(0.35),
+                      const Color(0xFFA0F3D4).withAlpha((0.35 * 255).round()),
                       Colors.transparent,
                     ],
                   ),
                 ),
               ),
             ),
-            
+
             // Main content layout
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 16.0),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 20.0,
+                vertical: 16.0,
+              ),
               child: Column(
                 children: [
                   const Spacer(flex: 3),
-                  
+
                   // Visual Branding
                   Column(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -53,7 +56,7 @@ class SplashScreen extends StatelessWidget {
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
                               border: Border.all(
-                                color: BirrTheme.primaryContainer.withOpacity(0.12),
+                                color: BirrTheme.primaryContainer.withAlpha((0.12 * 255).round()),
                                 width: 1.5,
                               ),
                             ),
@@ -67,10 +70,10 @@ class SplashScreen extends StatelessWidget {
                               borderRadius: BorderRadius.circular(16.0),
                               boxShadow: [
                                 BoxShadow(
-                                  color: BirrTheme.primaryContainer.withOpacity(0.2),
+                                  color: BirrTheme.primaryContainer.withAlpha((0.2 * 255).round()),
                                   blurRadius: 15,
                                   offset: const Offset(0, 4),
-                                )
+                                ),
                               ],
                             ),
                             child: const Icon(
@@ -92,7 +95,7 @@ class SplashScreen extends StatelessWidget {
                       const SizedBox(height: 8.0),
                       Text(
                         'Grow your money with Ethiopian Treasury Bills',
-                        textAlign: Alignment.center,
+                        textAlign: TextAlign.center,
                         style: BirrTheme.getBodyLg(context).copyWith(
                           color: BirrTheme.onSurfaceVariant,
                           height: 1.4,
@@ -100,9 +103,9 @@ class SplashScreen extends StatelessWidget {
                       ),
                     ],
                   ),
-                  
+
                   const Spacer(flex: 2),
-                  
+
                   // Middle section image simulation placeholder
                   Container(
                     width: double.infinity,
@@ -121,8 +124,8 @@ class SplashScreen extends StatelessWidget {
                             decoration: BoxDecoration(
                               gradient: LinearGradient(
                                 colors: [
-                                  BirrTheme.primary.withOpacity(0.05),
-                                  BirrTheme.secondary.withOpacity(0.05),
+                                  BirrTheme.primary.withAlpha((0.05 * 255).round()),
+                                  BirrTheme.secondary.withAlpha((0.05 * 255).round()),
                                 ],
                                 begin: Alignment.topLeft,
                                 end: Alignment.bottomRight,
@@ -135,7 +138,7 @@ class SplashScreen extends StatelessWidget {
                           child: Icon(
                             Icons.trending_up,
                             size: 64,
-                            color: BirrTheme.primary.withOpacity(0.3),
+                            color: BirrTheme.primary.withAlpha((0.3 * 255).round()),
                           ),
                         ),
                         // Title/Labels inside visual container
@@ -147,9 +150,9 @@ class SplashScreen extends StatelessWidget {
                             children: [
                               Text(
                                 'Secure yield rates up to 10.5%',
-                                style: BirrTheme.getLabelBold(context).copyWith(
-                                  color: BirrTheme.primary,
-                                ),
+                                style: BirrTheme.getLabelBold(
+                                  context,
+                                ).copyWith(color: BirrTheme.primary),
                               ),
                               Text(
                                 'Guaranteed by the Government of Ethiopia',
@@ -161,9 +164,9 @@ class SplashScreen extends StatelessWidget {
                       ],
                     ),
                   ),
-                  
+
                   const Spacer(flex: 3),
-                  
+
                   // Actions & Compliance
                   Column(
                     children: [
@@ -175,7 +178,9 @@ class SplashScreen extends StatelessWidget {
                           onPressed: () {
                             Navigator.push(
                               context,
-                              MaterialPageRoute(builder: (context) => const PhoneAuthScreen()),
+                              MaterialPageRoute(
+                                builder: (context) => const PhoneAuthScreen(),
+                              ),
                             );
                           },
                           style: ElevatedButton.styleFrom(
@@ -188,22 +193,25 @@ class SplashScreen extends StatelessWidget {
                           ),
                           child: Text(
                             'Get Started',
-                            style: BirrTheme.getHeadlineMdMobile(context).copyWith(
-                              color: Colors.white,
-                              fontWeight: FontWeight.bold,
-                            ),
+                            style: BirrTheme.getHeadlineMdMobile(context)
+                                .copyWith(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.bold,
+                                ),
                           ),
                         ),
                       ),
                       const SizedBox(height: 12.0),
-                      
+
                       // Secondary Navigation Action
                       TextButton(
                         onPressed: () {
                           // For prototype convenience, let's also bypass directly to the login flow
                           Navigator.push(
                             context,
-                            MaterialPageRoute(builder: (context) => const PhoneAuthScreen()),
+                            MaterialPageRoute(
+                              builder: (context) => const PhoneAuthScreen(),
+                            ),
                           );
                         },
                         style: TextButton.styleFrom(
@@ -219,7 +227,7 @@ class SplashScreen extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 16.0),
-                      
+
                       // Compliance Footer
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,

@@ -109,7 +109,7 @@ class _InvestDetailScreenState extends State<InvestDetailScreen> {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: BirrTheme.outlineVariant.withOpacity(0.5)),
+                    border: Border.all(color: BirrTheme.outlineVariant.withAlpha((0.5 * 255).round())),
                   ),
                   child: Column(
                     children: [
@@ -123,7 +123,7 @@ class _InvestDetailScreenState extends State<InvestDetailScreen> {
                       const SizedBox(height: 12),
                       Container(
                         height: 1,
-                        color: BirrTheme.outlineVariant.withOpacity(0.3),
+                        color: BirrTheme.outlineVariant.withAlpha((0.3 * 255).round()),
                       ),
                       const SizedBox(height: 12),
                       Row(
@@ -260,7 +260,7 @@ class _InvestDetailScreenState extends State<InvestDetailScreen> {
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: BirrTheme.outlineVariant.withOpacity(0.5)),
+                      border: Border.all(color: BirrTheme.outlineVariant.withAlpha((0.5 * 255).round())),
                       boxShadow: BirrTheme.softShadow,
                     ),
                     child: Column(
@@ -280,7 +280,7 @@ class _InvestDetailScreenState extends State<InvestDetailScreen> {
                                       vertical: 2.5,
                                     ),
                                     decoration: BoxDecoration(
-                                      color: const Color(0xFFFDD8B1).withOpacity(0.5),
+                                      color: const Color(0xFFFDD8B1).withAlpha((0.5 * 255).round()),
                                       borderRadius: BorderRadius.circular(10),
                                     ),
                                     child: Text(
@@ -322,7 +322,7 @@ class _InvestDetailScreenState extends State<InvestDetailScreen> {
                         const SizedBox(height: 16),
                         Container(
                           height: 1,
-                          color: BirrTheme.outlineVariant.withOpacity(0.3),
+                          color: BirrTheme.outlineVariant.withAlpha((0.3 * 255).round()),
                         ),
                         const SizedBox(height: 16),
                         Row(
@@ -368,7 +368,7 @@ class _InvestDetailScreenState extends State<InvestDetailScreen> {
                           borderRadius: BorderRadius.circular(4),
                           child: LinearProgressIndicator(
                             value: widget.pool.progress,
-                            backgroundColor: BirrTheme.primary.withOpacity(0.1),
+                            backgroundColor: BirrTheme.primary.withAlpha((0.1 * 255).round()),
                             valueColor: const AlwaysStoppedAnimation<Color>(BirrTheme.primary),
                             minHeight: 6,
                           ),
@@ -398,7 +398,7 @@ class _InvestDetailScreenState extends State<InvestDetailScreen> {
                           decoration: BoxDecoration(
                             color: Colors.white,
                             borderRadius: BorderRadius.circular(16),
-                            border: Border.all(color: BirrTheme.outlineVariant.withOpacity(0.5)),
+                            border: Border.all(color: BirrTheme.outlineVariant.withAlpha((0.5 * 255).round())),
                           ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -419,7 +419,7 @@ class _InvestDetailScreenState extends State<InvestDetailScreen> {
                           decoration: BoxDecoration(
                             color: Colors.white,
                             borderRadius: BorderRadius.circular(16),
-                            border: Border.all(color: BirrTheme.outlineVariant.withOpacity(0.5)),
+                            border: Border.all(color: BirrTheme.outlineVariant.withAlpha((0.5 * 255).round())),
                           ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -560,7 +560,7 @@ class _InvestDetailScreenState extends State<InvestDetailScreen> {
                 width: 96,
                 height: 96,
                 decoration: BoxDecoration(
-                  color: BirrTheme.primary.withOpacity(0.1),
+                  color: BirrTheme.primary.withAlpha((0.1 * 255).round()),
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(

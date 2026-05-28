@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../theme/design_system.dart';
 import '../models/app_state.dart';
-import '../models/investment_pool.dart';
 import 'invest_detail_screen.dart';
 import 'portfolio_screen.dart';
 import 'notifications_screen.dart';
@@ -47,7 +46,7 @@ class AppNavigationShellState extends State<AppNavigationShell> {
         decoration: BoxDecoration(
           border: Border(
             top: BorderSide(
-              color: BirrTheme.outlineVariant.withOpacity(0.3),
+              color: BirrTheme.outlineVariant.withAlpha((0.3 * 255).round()),
               width: 1.0,
             ),
           ),
@@ -122,7 +121,9 @@ class DashboardScreen extends StatelessWidget {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: BirrTheme.outlineVariant.withOpacity(0.5),
+                  color: BirrTheme.outlineVariant.withAlpha(
+                    (0.5 * 255).round(),
+                  ),
                 ),
                 image: const DecorationImage(
                   image: NetworkImage(
@@ -197,7 +198,7 @@ class DashboardScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(16),
                     boxShadow: [
                       BoxShadow(
-                        color: BirrTheme.primary.withOpacity(0.2),
+                        color: BirrTheme.primary.withAlpha((0.2 * 255).round()),
                         blurRadius: 10,
                         offset: const Offset(0, 4),
                       ),
@@ -211,7 +212,7 @@ class DashboardScreen extends StatelessWidget {
                         child: Icon(
                           Icons.account_balance,
                           size: 70,
-                          color: Colors.white.withOpacity(0.08),
+                          color: Colors.white.withAlpha((0.08 * 255).round()),
                         ),
                       ),
                       Column(
@@ -220,7 +221,9 @@ class DashboardScreen extends StatelessWidget {
                           Text(
                             'TOTAL INVESTED',
                             style: BirrTheme.getLabelBold(context).copyWith(
-                              color: Colors.white.withOpacity(0.8),
+                              color: Colors.white.withAlpha(
+                                (0.8 * 255).round(),
+                              ),
                               letterSpacing: 1.0,
                             ),
                           ),
@@ -234,7 +237,7 @@ class DashboardScreen extends StatelessWidget {
                           const SizedBox(height: 20),
                           Container(
                             height: 1,
-                            color: Colors.white.withOpacity(0.15),
+                            color: Colors.white.withAlpha((0.15 * 255).round()),
                           ),
                           const SizedBox(height: 16),
                           Row(
@@ -247,8 +250,8 @@ class DashboardScreen extends StatelessWidget {
                                       'Expected Return',
                                       style: BirrTheme.getLabelMd(context)
                                           .copyWith(
-                                            color: Colors.white.withOpacity(
-                                              0.8,
+                                            color: Colors.white.withAlpha(
+                                              (0.8 * 255).round(),
                                             ),
                                           ),
                                     ),
@@ -272,8 +275,8 @@ class DashboardScreen extends StatelessWidget {
                                       'Next Maturity',
                                       style: BirrTheme.getLabelMd(context)
                                           .copyWith(
-                                            color: Colors.white.withOpacity(
-                                              0.8,
+                                            color: Colors.white.withAlpha(
+                                              (0.8 * 255).round(),
                                             ),
                                           ),
                                     ),
@@ -398,7 +401,9 @@ class DashboardScreen extends StatelessWidget {
                           color: BirrTheme.surfaceContainerLowest,
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(
-                            color: BirrTheme.outlineVariant.withOpacity(0.4),
+                            color: BirrTheme.outlineVariant.withAlpha(
+                              (0.4 * 255).round(),
+                            ),
                           ),
                           boxShadow: BirrTheme.softShadow,
                         ),
@@ -421,7 +426,7 @@ class DashboardScreen extends StatelessWidget {
                                         color: pool.type == 'Fixed Term'
                                             ? const Color(
                                                 0xFFFDD8B1,
-                                              ).withOpacity(0.4)
+                                              ).withAlpha((0.4 * 255).round())
                                             : BirrTheme.surfaceContainerLow,
                                         borderRadius: BorderRadius.circular(4),
                                       ),
@@ -483,8 +488,8 @@ class DashboardScreen extends StatelessWidget {
                               borderRadius: BorderRadius.circular(4),
                               child: LinearProgressIndicator(
                                 value: pool.progress,
-                                backgroundColor: BirrTheme.primary.withOpacity(
-                                  0.1,
+                                backgroundColor: BirrTheme.primary.withAlpha(
+                                  (0.1 * 255).round(),
                                 ),
                                 valueColor: const AlwaysStoppedAnimation<Color>(
                                   BirrTheme.primary,
@@ -552,7 +557,9 @@ class DashboardScreen extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFFDAD4).withOpacity(0.6),
+                    color: const Color(
+                      0xFFFFDAD4,
+                    ).withAlpha((0.6 * 255).round()),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Row(
@@ -775,7 +782,9 @@ class InvestMarketScreen extends StatelessWidget {
                         color: BirrTheme.surfaceContainerLowest,
                         borderRadius: BorderRadius.circular(16),
                         border: Border.all(
-                          color: BirrTheme.outlineVariant.withOpacity(0.4),
+                          color: BirrTheme.outlineVariant.withAlpha(
+                            (0.4 * 255).round(),
+                          ),
                         ),
                         boxShadow: BirrTheme.softShadow,
                       ),
@@ -792,7 +801,9 @@ class InvestMarketScreen extends StatelessWidget {
                                 ),
                                 decoration: BoxDecoration(
                                   color: pool.type == 'Fixed Term'
-                                      ? const Color(0xFFFDD8B1).withOpacity(0.4)
+                                      ? const Color(
+                                          0xFFFDD8B1,
+                                        ).withAlpha((0.4 * 255).round())
                                       : BirrTheme.surfaceContainerLow,
                                   borderRadius: BorderRadius.circular(4),
                                 ),
@@ -1009,7 +1020,9 @@ class ProfileScreen extends StatelessWidget {
                   color: BirrTheme.surfaceContainerLowest,
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(
-                    color: BirrTheme.outlineVariant.withOpacity(0.4),
+                    color: BirrTheme.outlineVariant.withAlpha(
+                      (0.4 * 255).round(),
+                    ),
                   ),
                 ),
                 child: Column(

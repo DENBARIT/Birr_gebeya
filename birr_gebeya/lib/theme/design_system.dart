@@ -29,7 +29,7 @@ class BirrTheme {
     BoxShadow(
       color: const Color(
         0xFF00478D,
-      ).withOpacity(0.04), // Subtle blue-tinted shadow
+      ).withAlpha((0.04 * 255).round()), // Subtle blue-tinted shadow
       blurRadius: 12,
       offset: const Offset(0, 4),
     ),
@@ -124,7 +124,6 @@ class BirrTheme {
         onPrimary: Colors.white,
         onSecondary: Colors.white,
         onSurface: onSurface,
-        onBackground: onSurface,
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,

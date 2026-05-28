@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../theme/design_system.dart';
 import '../models/app_state.dart';
-import '../models/investment_pool.dart';
 
 class NotificationsScreen extends StatelessWidget {
   const NotificationsScreen({super.key});
@@ -19,9 +18,9 @@ class NotificationsScreen extends StatelessWidget {
         elevation: 0,
         title: Text(
           'Alerts & Info',
-          style: BirrTheme.getHeadlineLg(context).copyWith(
-            fontWeight: FontWeight.bold,
-          ),
+          style: BirrTheme.getHeadlineLg(
+            context,
+          ).copyWith(fontWeight: FontWeight.bold),
         ),
         actions: [
           if (appState.notifications.isNotEmpty)
@@ -37,9 +36,9 @@ class NotificationsScreen extends StatelessWidget {
               },
               child: Text(
                 'Clear All',
-                style: BirrTheme.getLabelBold(context).copyWith(
-                  color: BirrTheme.primary,
-                ),
+                style: BirrTheme.getLabelBold(
+                  context,
+                ).copyWith(color: BirrTheme.primary),
               ),
             ),
         ],
@@ -66,7 +65,9 @@ class NotificationsScreen extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: BirrTheme.surfaceContainerLowest,
                       borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: BirrTheme.outlineVariant.withOpacity(0.4)),
+                      border: Border.all(
+                        color: BirrTheme.outlineVariant.withAlpha((0.4 * 255).round()),
+                      ),
                     ),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -74,15 +75,16 @@ class NotificationsScreen extends StatelessWidget {
                         Icon(
                           Icons.notifications_off_outlined,
                           size: 48,
-                          color: BirrTheme.onSurfaceVariant.withOpacity(0.5),
+                          color: BirrTheme.onSurfaceVariant.withAlpha((0.5 * 255).round()),
                         ),
                         const SizedBox(height: 12),
                         Text(
                           'All caught up!',
-                          style: BirrTheme.getHeadlineMdMobile(context).copyWith(
-                            fontWeight: FontWeight.bold,
-                            color: BirrTheme.onSurfaceVariant,
-                          ),
+                          style: BirrTheme.getHeadlineMdMobile(context)
+                              .copyWith(
+                                fontWeight: FontWeight.bold,
+                                color: BirrTheme.onSurfaceVariant,
+                              ),
                         ),
                         const SizedBox(height: 4),
                         Text(
@@ -111,13 +113,13 @@ class NotificationsScreen extends StatelessWidget {
                           padding: const EdgeInsets.all(16),
                           decoration: BoxDecoration(
                             color: notif.isRead
-                                ? BirrTheme.surfaceContainerLowest.withOpacity(0.7)
+                                ? BirrTheme.surfaceContainerLowest.withAlpha((0.7 * 255).round())
                                 : BirrTheme.surfaceContainerLowest,
                             borderRadius: BorderRadius.circular(12),
                             border: Border.all(
                               color: notif.isRead
-                                  ? BirrTheme.outlineVariant.withOpacity(0.2)
-                                  : iconColor.withOpacity(0.25),
+                                  ? BirrTheme.outlineVariant.withAlpha((0.2 * 255).round())
+                                  : iconColor.withAlpha((0.25 * 255).round()),
                               width: notif.isRead ? 1.0 : 1.5,
                             ),
                             boxShadow: BirrTheme.softShadow,
@@ -129,7 +131,7 @@ class NotificationsScreen extends StatelessWidget {
                                 width: 44,
                                 height: 44,
                                 decoration: BoxDecoration(
-                                  color: iconColor.withOpacity(0.1),
+                                  color: iconColor.withAlpha((0.1 * 255).round()),
                                   shape: BoxShape.circle,
                                 ),
                                 child: Icon(
@@ -144,51 +146,66 @@ class NotificationsScreen extends StatelessWidget {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Row(
-                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
                                       children: [
                                         Expanded(
                                           child: Text(
                                             notif.title.toUpperCase(),
-                                            style: BirrTheme.getLabelBold(context).copyWith(
-                                              color: iconColor,
-                                              fontSize: 10,
-                                              letterSpacing: 0.5,
-                                            ),
+                                            style:
+                                                BirrTheme.getLabelBold(
+                                                  context,
+                                                ).copyWith(
+                                                  color: iconColor,
+                                                  fontSize: 10,
+                                                  letterSpacing: 0.5,
+                                                ),
                                             maxLines: 1,
                                             overflow: TextOverflow.ellipsis,
                                           ),
                                         ),
                                         Text(
                                           _formatTime(notif.timestamp),
-                                          style: BirrTheme.getLabelMd(context).copyWith(
-                                            fontSize: 10,
-                                          ),
+                                          style: BirrTheme.getLabelMd(
+                                            context,
+                                          ).copyWith(fontSize: 10),
                                         ),
                                       ],
                                     ),
                                     const SizedBox(height: 4),
                                     Text(
                                       notif.description,
-                                      style: BirrTheme.getBodyMd(context).copyWith(
-                                        fontSize: 13.5,
-                                        color: notif.isRead
-                                            ? BirrTheme.onSurfaceVariant
-                                            : BirrTheme.onSurface,
-                                        fontWeight: notif.isRead ? FontWeight.normal : FontWeight.w500,
-                                        height: 1.3,
-                                      ),
+                                      style: BirrTheme.getBodyMd(context)
+                                          .copyWith(
+                                            fontSize: 13.5,
+                                            color: notif.isRead
+                                                ? BirrTheme.onSurfaceVariant
+                                                : BirrTheme.onSurface,
+                                            fontWeight: notif.isRead
+                                                ? FontWeight.normal
+                                                : FontWeight.w500,
+                                            height: 1.3,
+                                          ),
                                     ),
-                                    
+
                                     // Progress bar specifically for POOL ALERT notifications
-                                    if (notif.title.contains('Pool') || notif.title.contains('POOL'))
+                                    if (notif.title.contains('Pool') ||
+                                        notif.title.contains('POOL'))
                                       Padding(
-                                        padding: const EdgeInsets.only(top: 8.0),
+                                        padding: const EdgeInsets.only(
+                                          top: 8.0,
+                                        ),
                                         child: ClipRRect(
-                                          borderRadius: BorderRadius.circular(3),
+                                          borderRadius: BorderRadius.circular(
+                                            3,
+                                          ),
                                           child: const LinearProgressIndicator(
                                             value: 0.90,
                                             backgroundColor: Color(0xFFFDECE9),
-                                            valueColor: AlwaysStoppedAnimation<Color>(BirrTheme.secondary),
+                                            valueColor:
+                                                AlwaysStoppedAnimation<Color>(
+                                                  BirrTheme.secondary,
+                                                ),
                                             minHeight: 4,
                                           ),
                                         ),
@@ -202,7 +219,7 @@ class NotificationsScreen extends StatelessWidget {
                       );
                     },
                   ),
-                
+
                 // Aesthetic Background Illustration Section
                 const SizedBox(height: 24),
                 Container(
@@ -210,13 +227,18 @@ class NotificationsScreen extends StatelessWidget {
                   width: double.infinity,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: BirrTheme.outlineVariant.withOpacity(0.3)),
+                    border: Border.all(
+                      color: BirrTheme.outlineVariant.withAlpha((0.3 * 255).round()),
+                    ),
                     image: const DecorationImage(
                       image: NetworkImage(
                         'https://lh3.googleusercontent.com/aida-public/AB6AXuBVIhP0K-1O6F3_lDdvhWVUdpggeBjpmA_eOBE6U1ZZ6gjyCI3I2x8j3gAhZB6_xh5BA4vOlnZ-qE4Wh3whgimIxxpcmA18-GS3qPH3zI3b3ojAliKMptQNnOwnWfmhDST4PcOXVZo9-Ftm2THCp7mm1dIEDzExPPKcve_HF77Hv9hKHMrGPwrYDfWw9Lx96NGGJGIo4FNPJsB0zdriqHXKE4xGk814hxYEk514IMEZYbtp6U0Z4aawNChLZZ7dcsLZHEzxakez6g',
                       ),
                       fit: BoxFit.cover,
-                      colorFilter: ColorFilter.mode(Colors.black12, BlendMode.darken),
+                      colorFilter: ColorFilter.mode(
+                        Colors.black12,
+                        BlendMode.darken,
+                      ),
                     ),
                   ),
                   child: Container(
@@ -227,7 +249,7 @@ class NotificationsScreen extends StatelessWidget {
                         begin: Alignment.bottomCenter,
                         end: Alignment.topCenter,
                         colors: [
-                          Colors.black.withOpacity(0.5),
+                          Colors.black.withAlpha((0.5 * 255).round()),
                           Colors.transparent,
                         ],
                       ),
@@ -254,18 +276,34 @@ class NotificationsScreen extends StatelessWidget {
   IconData _getNotificationIcon(String title) {
     final t = title.toUpperCase();
     if (t.contains('CONFIRMED')) return Icons.check_circle;
-    if (t.contains('ALERT') || t.contains('WARNING')) return Icons.notifications_active;
-    if (t.contains('PAYOUT') || t.contains('CREDITED') || t.contains('RECEIVED')) return Icons.payments;
+    if (t.contains('ALERT') || t.contains('WARNING')) {
+      return Icons.notifications_active;
+    }
+    if (t.contains('PAYOUT') ||
+        t.contains('CREDITED') ||
+        t.contains('RECEIVED')) {
+      return Icons.payments;
+    }
     if (t.contains('CONNECTED')) return Icons.link;
     return Icons.info;
   }
 
   Color _getNotificationColor(String title) {
     final t = title.toUpperCase();
-    if (t.contains('CONFIRMED')) return BirrTheme.primary;
-    if (t.contains('ALERT') || t.contains('WARNING')) return BirrTheme.secondary;
-    if (t.contains('PAYOUT') || t.contains('CREDITED') || t.contains('RECEIVED')) return const Color(0xFF78352B);
-    if (t.contains('CONNECTED')) return BirrTheme.primaryContainer;
+    if (t.contains('CONFIRMED')) {
+      return BirrTheme.primary;
+    }
+    if (t.contains('ALERT') || t.contains('WARNING')) {
+      return BirrTheme.secondary;
+    }
+    if (t.contains('PAYOUT') ||
+        t.contains('CREDITED') ||
+        t.contains('RECEIVED')) {
+      return const Color(0xFF78352B);
+    }
+    if (t.contains('CONNECTED')) {
+      return BirrTheme.primaryContainer;
+    }
     return BirrTheme.onSurfaceVariant;
   }
 

@@ -307,12 +307,16 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
           _UsersTab(
             users: _users,
             onToggleSuspend: (id) => setState(() {
-              final u = _users.firstWhere((u) => u.id == id);
-              u.isSuspended = !u.isSuspended;
+              final userIndex = _users.indexWhere((u) => u.id == id);
+              if (userIndex != -1) {
+                _users[userIndex].isSuspended = !_users[userIndex].isSuspended;
+              }
             }),
             onApproveKyc: (id) => setState(() {
-              final u = _users.firstWhere((u) => u.id == id);
-              // In real app: call backend
+              final userIndex = _users.indexWhere((u) => u.id == id);
+              if (userIndex != -1) {
+                // In real app: call backend
+              }
             }),
           ),
           const _TransactionsTab(),
@@ -453,7 +457,7 @@ class _TBillsTab extends StatelessWidget {
           : ListView.separated(
               padding: const EdgeInsets.fromLTRB(20, 20, 20, 100),
               itemCount: tbills.length,
-              separatorBuilder: (_, __) => const SizedBox(height: 12),
+              separatorBuilder: (context, index) => const SizedBox(height: 12),
               itemBuilder: (_, i) => _TBillAdminCard(
                 tbill: tbills[i],
                 onEdit: () async {
@@ -587,10 +591,11 @@ class _TBillFormScreenState extends State<_TBillFormScreen> {
     );
     if (picked != null) {
       setState(() {
-        if (isPublish)
+        if (isPublish) {
           _publishDate = picked;
-        else
+        } else {
           _expiryDate = picked;
+        }
       });
     }
   }
@@ -655,9 +660,11 @@ class _TBillFormScreenState extends State<_TBillFormScreen> {
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: BirrTheme.primary.withOpacity(0.07),
+                  color: BirrTheme.primary.withAlpha((0.07 * 255).round()),
                   borderRadius: BorderRadius.circular(BirrTheme.radiusMedium),
-                  border: Border.all(color: BirrTheme.primary.withOpacity(0.2)),
+                  border: Border.all(
+                    color: BirrTheme.primary.withAlpha((0.2 * 255).round()),
+                  ),
                 ),
                 child: Row(
                   children: [
@@ -719,8 +726,9 @@ class _TBillFormScreenState extends State<_TBillFormScreen> {
                       ],
                       validator: (v) {
                         final n = double.tryParse(v ?? '');
-                        if (n == null || n <= 0 || n > 100)
+                        if (n == null || n <= 0 || n > 100) {
                           return 'Invalid yield';
+                        }
                         return null;
                       },
                     ),
@@ -899,7 +907,8 @@ class _UsersTabState extends State<_UsersTab> {
               : ListView.separated(
                   padding: const EdgeInsets.all(16),
                   itemCount: filtered.length,
-                  separatorBuilder: (_, __) => const SizedBox(height: 10),
+                  separatorBuilder: (context, index) =>
+                      const SizedBox(height: 10),
                   itemBuilder: (_, i) => _UserAdminCard(
                     user: filtered[i],
                     onToggleSuspend: () =>
@@ -923,7 +932,7 @@ class _TransactionsTab extends StatelessWidget {
     return ListView.separated(
       padding: const EdgeInsets.all(16),
       itemCount: _sampleTxns.length,
-      separatorBuilder: (_, __) => const SizedBox(height: 10),
+      separatorBuilder: (context, index) => const SizedBox(height: 10),
       itemBuilder: (_, i) => _TxnAdminCard(txn: _sampleTxns[i]),
     );
   }
@@ -958,7 +967,9 @@ class _TBillAdminCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: BirrTheme.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(BirrTheme.radiusLarge),
-        border: Border.all(color: BirrTheme.outlineVariant.withOpacity(0.5)),
+        border: Border.all(
+          color: BirrTheme.outlineVariant.withAlpha((0.5 * 255).round()),
+        ),
         boxShadow: BirrTheme.softShadow,
       ),
       child: Column(
@@ -972,7 +983,7 @@ class _TBillAdminCard extends StatelessWidget {
                   width: 44,
                   height: 44,
                   decoration: BoxDecoration(
-                    color: BirrTheme.primary.withOpacity(0.1),
+                    color: BirrTheme.primary.withAlpha((0.1 * 255).round()),
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: const Center(
@@ -1109,8 +1120,8 @@ class _UserAdminCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(BirrTheme.radiusLarge),
         border: Border.all(
           color: user.isSuspended
-              ? BirrTheme.error.withOpacity(0.3)
-              : BirrTheme.outlineVariant.withOpacity(0.5),
+              ? BirrTheme.error.withAlpha((0.3 * 255).round())
+              : BirrTheme.outlineVariant.withAlpha((0.5 * 255).round()),
         ),
         boxShadow: BirrTheme.softShadow,
       ),
@@ -1124,7 +1135,7 @@ class _UserAdminCard extends StatelessWidget {
                 height: 44,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: BirrTheme.primary.withOpacity(0.1),
+                  color: BirrTheme.primary.withAlpha((0.1 * 255).round()),
                 ),
                 child: Center(
                   child: Text(
@@ -1236,7 +1247,9 @@ class _TxnAdminCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: BirrTheme.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(BirrTheme.radiusMedium),
-        border: Border.all(color: BirrTheme.outlineVariant.withOpacity(0.5)),
+        border: Border.all(
+          color: BirrTheme.outlineVariant.withAlpha((0.5 * 255).round()),
+        ),
         boxShadow: BirrTheme.softShadow,
       ),
       child: Row(
@@ -1246,7 +1259,7 @@ class _TxnAdminCard extends StatelessWidget {
             height: 40,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: BirrTheme.primary.withOpacity(0.08),
+              color: BirrTheme.primary.withAlpha((0.08 * 255).round()),
             ),
             child: Icon(typeIcon, color: BirrTheme.primary, size: 20),
           ),
@@ -1315,7 +1328,9 @@ class _MetricCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: BirrTheme.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(BirrTheme.radiusLarge),
-        border: Border.all(color: BirrTheme.outlineVariant.withOpacity(0.4)),
+        border: Border.all(
+          color: BirrTheme.outlineVariant.withAlpha((0.4 * 255).round()),
+        ),
         boxShadow: BirrTheme.softShadow,
       ),
       child: Column(
@@ -1358,9 +1373,9 @@ class _ActionBanner extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.07),
+        color: color.withAlpha((0.07 * 255).round()),
         borderRadius: BorderRadius.circular(BirrTheme.radiusMedium),
-        border: Border.all(color: color.withOpacity(0.25)),
+        border: Border.all(color: color.withAlpha((0.25 * 255).round())),
       ),
       child: Row(
         children: [
@@ -1399,7 +1414,9 @@ class _TBillSummaryRow extends StatelessWidget {
       decoration: BoxDecoration(
         color: BirrTheme.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(BirrTheme.radiusMedium),
-        border: Border.all(color: BirrTheme.outlineVariant.withOpacity(0.4)),
+        border: Border.all(
+          color: BirrTheme.outlineVariant.withAlpha((0.4 * 255).round()),
+        ),
       ),
       child: Row(
         children: [
@@ -1442,7 +1459,7 @@ class _StatusChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.1),
+        color: color.withAlpha((0.1 * 255).round()),
         borderRadius: BorderRadius.circular(6),
       ),
       child: Text(

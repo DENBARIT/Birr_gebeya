@@ -236,7 +236,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                     child: Text(
                       'Resend Code',
                       style: BirrTheme.getLabelBold(context).copyWith(
-                        color: _canResend ? BirrTheme.secondary : BirrTheme.secondary.withOpacity(0.4),
+                        color: _canResend ? BirrTheme.secondary : BirrTheme.secondary.withAlpha((0.4 * 255).round()),
                         decoration: _canResend ? TextDecoration.underline : TextDecoration.none,
                       ),
                     ),
